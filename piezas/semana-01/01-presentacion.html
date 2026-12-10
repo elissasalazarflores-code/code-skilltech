@@ -1,0 +1,34 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<title>01 · Presentación — Tecnología que forma habilidades</title>
+<link rel="stylesheet" href="../../sistema/sistema.css">
+<style>
+  .arte{width:1080px;height:1350px}
+  .claim{font-size:146px;line-height:.90}
+  .sello{display:flex;align-items:center;gap:22px}
+  .sello .pt{width:15px;height:15px;background:#fff;transform:rotate(45deg);flex:none}
+</style></head><body>
+<div class="arte" id="a">
+  <div class="vineta"></div>
+
+  <div class="lienzo">
+    <div class="sello"><span class="pt"></span><span class="epigrafe">SkillTech &nbsp;·&nbsp; Desde 2011</span></div>
+
+    <div style="flex:1"></div>
+
+    <h1 class="mon claim">Tecnología<br>que forma<br>habilidades.</h1>
+
+    <div class="regla" style="margin:68px 0 40px"></div>
+
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:40px">
+      <p class="dato" style="max-width:600px">
+        ISO 9001:2015<br>12 categorías de solución
+      </p>
+      <!--LOGO-BLANCO-->
+    </div>
+  </div>
+</div>
+<script>
+function montar(){ pon('#a', facetas({w:1080,h:1350,seed:1931,cols:11,rows:14,luz:[.90,.04],fuerza:1.15,ancla:[1,0],radio:.62}));
+  document.querySelector('.facetas').style.cssText='position:absolute;inset:0'; }
+</script>
+</body></html>

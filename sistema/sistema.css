@@ -1,0 +1,110 @@
+/* ============================================================
+   SkillTech · Sistema de dirección de arte · Enero 2027
+   Versión A (académico) y Versión B (industria)
+   ============================================================ */
+
+@font-face{font-family:'Montserrat';src:url('montserrat.ttf') format('truetype');
+  font-weight:100 900;font-display:block}
+@font-face{font-family:'IBM Plex Sans';src:url('ibmplexsans.ttf') format('truetype');
+  font-weight:100 700;font-display:block}
+
+:root{
+  --rojo:#CB151D;          /* rojo SkillTech de las piezas */
+  --rojo-hondo:#8E0E14;    /* facetas en sombra */
+  --rojo-alto:#E8343B;     /* facetas en luz */
+  --negro:#191919;
+  --blanco:#FFFFFF;
+  --margen:80px;           /* margen de seguridad */
+  --hairline:rgba(255,255,255,.46);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#2a2a2a}
+
+/* ---------- Lienzo ---------- */
+.arte{
+  position:relative;overflow:hidden;
+  background:var(--rojo);
+  color:var(--blanco);
+  font-family:'IBM Plex Sans',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:geometricPrecision;
+}
+.arte.negro{background:var(--negro)}
+.arte.claro{background:var(--blanco);color:var(--negro)}
+
+/* capa de contenido respetando el margen de seguridad */
+.lienzo{position:absolute;inset:var(--margen);display:flex;flex-direction:column}
+
+/* ---------- Tipografía ---------- */
+.mon{font-family:'Montserrat',sans-serif;font-weight:900;letter-spacing:-.025em;line-height:.92}
+.mon-xb{font-family:'Montserrat',sans-serif;font-weight:800;letter-spacing:-.02em;line-height:.98}
+.plex{font-family:'IBM Plex Sans',sans-serif}
+
+.claim      {font-size:128px}
+.claim-l    {font-size:104px}
+.claim-m    {font-size:82px}
+.claim-s    {font-size:62px}
+.cifra      {font-size:260px;letter-spacing:-.045em;line-height:.82}
+
+.epigrafe{font-size:28px;font-weight:500;letter-spacing:.17em;text-transform:uppercase;
+  line-height:1.2;opacity:.9}
+.cuerpo{font-size:33px;font-weight:400;line-height:1.46}
+.cuerpo-m{font-size:33px;font-weight:500;line-height:1.46}
+.dato{font-size:29px;font-weight:500;line-height:1.5;letter-spacing:.01em}
+.rojo{color:var(--rojo)}
+.tenue{opacity:.74}
+
+/* ---------- Regla fina ---------- */
+.regla{height:2px;background:var(--hairline);width:100%}
+.regla.corta{width:168px;background:var(--blanco);height:3px}
+
+/* ---------- Tarjeta de borde fino con cruz de mira ---------- */
+.mira{position:relative;border:2px solid var(--hairline);padding:48px 52px}
+.mira::before,.mira::after,
+.mira>.mira-b::before,.mira>.mira-b::after{
+  content:'';position:absolute;width:26px;height:26px;
+  background:
+    linear-gradient(var(--blanco),var(--blanco)) center/100% 2px no-repeat,
+    linear-gradient(var(--blanco),var(--blanco)) center/2px 100% no-repeat;
+}
+.mira::before{left:-14px;top:-14px}
+.mira::after{right:-14px;top:-14px}
+.mira>.mira-b::before{left:-14px;bottom:-14px}
+.mira>.mira-b::after{right:-14px;bottom:-14px}
+.mira>.mira-b{position:absolute;inset:0;pointer-events:none}
+
+/* ---------- Línea de tiempo en círculos ---------- */
+.linea-tiempo{display:flex;align-items:center;gap:0}
+.lt-c{width:58px;height:58px;border-radius:50%;border:3px solid var(--hairline);
+  flex:none;display:flex;align-items:center;justify-content:center;
+  font-family:'IBM Plex Sans';font-size:28px;font-weight:600;color:rgba(255,255,255,.55)}
+.lt-c.on{background:var(--blanco);border-color:var(--blanco);color:var(--rojo)}
+.lt-l{height:3px;background:var(--hairline);flex:1}
+
+/* ---------- Numeración de lámina ---------- */
+.folio{position:absolute;right:var(--margen);bottom:var(--margen);
+  font-family:'IBM Plex Sans';font-size:28px;font-weight:600;letter-spacing:.1em;opacity:.78}
+
+/* ---------- Logo ---------- */
+.logo{height:58px;width:213px;display:block;flex:none}
+.logo.g{height:76px;width:279px}
+.logo.p{height:46px;width:169px}
+
+/* ---------- Capas de profundidad ---------- */
+.facetas{position:absolute;pointer-events:none}
+.brillo{position:absolute;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,255,255,.17),rgba(255,255,255,0) 72%)}
+.vineta{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 95% at 22% 12%,rgba(255,255,255,.10),rgba(0,0,0,0) 46%),
+             radial-gradient(130% 110% at 78% 104%,rgba(0,0,0,.34),rgba(0,0,0,0) 58%)}
+.arte.negro .vineta{
+  background:radial-gradient(90% 80% at 76% 44%,rgba(203,21,29,.30),rgba(0,0,0,0) 62%)}
+
+/* ---------- Marco de foto pendiente ---------- */
+.pendiente{position:relative;background:
+   repeating-linear-gradient(135deg,rgba(0,0,0,.20) 0 22px,rgba(0,0,0,.10) 22px 44px);
+   border:2px dashed rgba(255,255,255,.42);
+   display:flex;align-items:center;justify-content:center;text-align:center}
+.pendiente .et{font-family:'IBM Plex Sans';font-size:29px;font-weight:600;
+   letter-spacing:.1em;text-transform:uppercase;line-height:1.6;opacity:.95;padding:0 40px}

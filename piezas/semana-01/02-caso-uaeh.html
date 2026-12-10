@@ -1,0 +1,48 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<title>02 · Caso UAEH con testimonio</title>
+<link rel="stylesheet" href="../../sistema/sistema.css">
+<style>
+  .arte{width:1080px;height:1350px}
+  .foto{position:absolute;left:0;right:0;top:0;height:820px}
+  .foto::after{content:'';position:absolute;left:0;right:0;bottom:0;height:260px;
+    background:linear-gradient(to bottom,rgba(203,21,29,0),var(--rojo))}
+  .etiqueta{position:absolute;left:var(--margen);top:var(--margen);z-index:3;
+    display:flex;align-items:center;gap:18px}
+  .etiqueta .pt{width:15px;height:15px;background:#fff;transform:rotate(45deg);flex:none}
+  .cita{font-size:52px;line-height:1.08;letter-spacing:-.018em}
+  .tag{position:absolute;right:-2px;top:-46px;font-family:'IBM Plex Sans';font-size:28px;
+    font-weight:500;letter-spacing:.12em;text-transform:uppercase;opacity:.68}
+  .pie{position:absolute;left:var(--margen);right:var(--margen);bottom:var(--margen);
+    display:flex;align-items:flex-end;justify-content:space-between;gap:36px}
+</style></head><body>
+<div class="arte" id="a">
+  <div class="foto pendiente">
+    <div class="et">Foto pendiente<br><span style="opacity:.78;letter-spacing:.05em;text-transform:none;font-weight:400">
+      Laboratorio UAEH · docente o estudiante con el equipo<br>Cuadro del video del caso · sujeto tratado en negro</span></div>
+  </div>
+  <div class="vineta"></div>
+  <div class="etiqueta"><span class="pt"></span><span class="epigrafe">Caso de laboratorio</span></div>
+
+  <div style="position:absolute;left:var(--margen);right:var(--margen);top:884px">
+    <div class="mira">
+      <div class="mira-b"></div>
+      <span class="tag">Cita pendiente de aprobación</span>
+      <p class="mon-xb cita">«Los estudiantes ya no miran el equipo: lo operan.»</p>
+    </div>
+  </div>
+
+  <div class="pie">
+    <div style="display:flex;gap:26px">
+      <div style="width:4px;background:#fff;flex:none"></div>
+      <p class="dato"><strong style="font-weight:600">Nombre Apellido</strong> · Cargo<br>
+        <span class="tenue">Universidad Autónoma del Estado de Hidalgo</span></p>
+    </div>
+    <!--LOGO-BLANCO-->
+  </div>
+</div>
+<script>
+function montar(){
+  pon('#a', facetas({w:1080,h:1350,seed:4402,cols:11,rows:14,luz:[.10,.96],fuerza:1.0,ancla:[0,1],radio:.42,reja:.18}));
+  document.querySelector('.facetas').style.cssText='position:absolute;inset:0';
+}
+</script></body></html>

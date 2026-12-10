@@ -1,0 +1,41 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<title>A1 · Portada de artículo — LabXperience</title>
+<link rel="stylesheet" href="../../sistema/sistema.css">
+<style>
+  .arte{width:1200px;height:644px}
+  .lienzo{inset:60px}
+  .titulo{font-size:50px;line-height:1.04;letter-spacing:-.022em;max-width:612px}
+  .equis{position:absolute;right:-168px;top:-96px;width:700px;height:700px}
+  .equis .halo{position:absolute;inset:-20%;background:
+     radial-gradient(closest-side,rgba(203,21,29,.46),rgba(203,21,29,0) 70%)}
+  .velo{position:absolute;inset:0;background:
+     linear-gradient(to right,#191919 0%,#191919 38%,rgba(25,25,25,.80) 54%,rgba(25,25,25,0) 72%)}
+  .cinco{display:flex;gap:13px;align-items:center}
+  .cinco span{width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.42);
+    display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Sans';
+    font-size:28px;font-weight:600;color:rgba(255,255,255,.60)}
+  .cinco span:first-child{background:var(--rojo);border-color:var(--rojo);color:#fff}
+</style></head><body>
+<div class="arte negro" id="a">
+  <div class="equis"><div class="halo"></div><div id="x" style="position:absolute;inset:0"></div></div>
+  <div class="velo"></div>
+
+  <div class="lienzo">
+    <div style="display:flex;align-items:center;gap:18px">
+      <span style="width:13px;height:13px;background:var(--rojo);transform:rotate(45deg);flex:none"></span>
+      <span class="epigrafe">Artículo &nbsp;·&nbsp; LabXperience</span></div>
+
+    <div style="flex:1"></div>
+    <h1 class="mon titulo">Cómo planear un laboratorio universitario: las 5 etapas de LabXperience</h1>
+    <div style="display:flex;align-items:center;gap:26px;margin-top:34px">
+      <div class="cinco"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+      <span class="epigrafe" style="opacity:.6">Etapas</span>
+    </div>
+    <div style="flex:1"></div>
+    <!--LOGO-COLOR-->
+  </div>
+</div>
+<script>function montar(){
+  document.getElementById('x').innerHTML = equisLabX({t:36,c1:'#CB151D',c2:'#7A0B11'});
+  document.querySelector('.logo').style.cssText='height:52px;width:191px';}
+</script></body></html>

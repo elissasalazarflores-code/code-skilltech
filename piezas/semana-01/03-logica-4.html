@@ -1,0 +1,21 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>03 · Lógica — 4/5</title>
+<link rel="stylesheet" href="../../sistema/sistema.css">
+<style>.arte{width:1080px;height:1350px}.hook{font-size:62px}</style></head><body>
+<div class="arte" id="a"><div class="vineta"></div>
+  <div class="lienzo">
+    <div style="display:flex;align-items:center;gap:22px">
+      <span style="width:15px;height:15px;background:#fff;transform:rotate(45deg);flex:none"></span>
+      <span class="epigrafe">Simulación y realidad virtual</span></div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:34px 0"><div id="ilu" style="width:100%;max-height:540px"></div></div>
+    <h2 class="mon-xb hook" style="margin-bottom:34px">Con simulación<br>y realidad virtual</h2>
+    <p class="cuerpo" style="max-width:900px">el estudiante prueba su programa antes de tocar el equipo
+      físico y se equivoca sin riesgo.</p>
+    <div style="height:72px"></div>
+  </div>
+  <div class="folio">4 / 5</div>
+</div>
+<script>function montar(){
+  pon('#a', facetas({w:1080,h:1350,seed:7723,cols:11,rows:14,luz:[.92,.08],fuerza:1.0,ancla:[1,0],radio:.44,reja:.20}));
+  document.querySelector('.facetas').style.cssText='position:absolute;inset:0';
+  document.getElementById('ilu').innerHTML = visorRV();}
+</script></body></html>
