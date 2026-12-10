@@ -83,37 +83,45 @@ function escalera(){return `
   </g>
 </svg>`}
 
-/* ---------- ENTRENADOR DE AUTOMATIZACIÓN (equipo en negro) ---------- */
-function entrenador(){return `
-<svg viewBox="0 0 880 600" xmlns="${SVGNS}" style="width:100%;height:auto"
-     stroke-linejoin="round" stroke-linecap="round">
-  <g fill="#191919">
-    <path d="M52 44h36v452H52zM792 44h36v452h-36z"/>            <!-- postes del bastidor -->
+/* Cuerpo con degradado y luz de borde: el equipo deja de ser mancha plana
+   y queda iluminado por la misma clave que la escena. */
+function cuerpoDefs(id){return `<defs>
+  <linearGradient id="${id}" x1="0" y1="0" x2=".82" y2="1">
+    <stop offset="0"   stop-color="#4C4C58"/>
+    <stop offset=".30" stop-color="#232329"/>
+    <stop offset=".70" stop-color="#101014"/>
+    <stop offset="1"   stop-color="#050507"/></linearGradient>
+  <filter id="h${id}" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="6"/></filter></defs>`}
+function conBorde(id,masas){return `
+  <g transform="translate(-4,-5)" filter="url(#h${id})" fill="none" stroke="#FFB3B3"
+     stroke-width="9" opacity=".50" stroke-linejoin="round">${masas}</g>
+  <g fill="url(#${id})" stroke="rgba(255,255,255,.10)" stroke-width="1.5"
+     stroke-linejoin="round">${masas}</g>`}
+
+/* ---------- ENTRENADOR DE AUTOMATIZACIÓN ---------- */
+function entrenador(){
+  const masas=`<path d="M52 44h36v452H52zM792 44h36v452h-36z"/>
     <path d="M52 44h776v30H52z"/>
-    <path d="M96 86h688v378H96z"/>                               <!-- panel didáctico -->
-    <circle cx="70" cy="536" r="38"/><circle cx="810" cy="536" r="38"/>
-  </g>
+    <path d="M96 86h688v378H96z"/>
+    <circle cx="70" cy="536" r="38"/><circle cx="810" cy="536" r="38"/>`;
+  return `<svg viewBox="-20 -20 900 640" xmlns="${SVGNS}" style="width:100%;height:auto"
+     stroke-linejoin="round" stroke-linecap="round">
+  ${cuerpoDefs('cuE')}
+  ${conBorde('cuE',masas)}
   <g fill="none" stroke="#fff" stroke-width="5">
     <path d="M96 86h688v378H96z"/>
     <circle cx="70" cy="536" r="17"/><circle cx="810" cy="536" r="17"/>
-
-    <!-- módulo PLC con bornes y LED -->
     <path d="M128 118h168v266H128z"/>
     <path d="M128 162h168M128 340h168"/>
     <g stroke-width="4"><path d="M156 118v44M184 118v44M212 118v44M240 118v44M268 118v44
                                  M156 340v44M184 340v44M212 340v44M240 340v44M268 340v44"/></g>
-    <g stroke-width="7" stroke-linecap="round" opacity=".95">
+    <g stroke-width="7" stroke-linecap="round">
       <path d="M152 196h20M152 226h20M152 256h20M152 286h20M152 316h20"/></g>
-
-    <!-- HMI -->
     <path d="M332 118h252v158H332z"/>
     <path d="M356 240l54-50 46 34 50-66 42 32" stroke-width="4"/>
-
-    <!-- regleta de bornes -->
     <path d="M332 310h252v74H332z"/>
     <g stroke-width="4"><path d="M368 310v74M404 310v74M440 310v74M476 310v74M512 310v74M548 310v74"/></g>
-
-    <!-- botonera y paro de emergencia -->
     <circle cx="662" cy="152" r="28"/><circle cx="738" cy="152" r="28"/>
     <circle cx="700" cy="268" r="48"/><circle cx="700" cy="268" r="30"/>
     <path d="M636 350h128" stroke-width="4"/>
@@ -121,15 +129,15 @@ function entrenador(){return `
   <g fill="#fff"><circle cx="662" cy="152" r="12"/></g>
 </svg>`}
 
-/* ---------- SIMULACIÓN Y REALIDAD VIRTUAL (equipo en negro) ---------- */
-function visorRV(){return `
-<svg viewBox="0 0 880 600" xmlns="${SVGNS}" style="width:100%;height:auto"
-     stroke-linejoin="round" stroke-linecap="round">
-  <g fill="#191919">
-    <path d="M40 40h470v326H40z"/>
+/* ---------- SIMULACIÓN Y REALIDAD VIRTUAL ---------- */
+function visorRV(){
+  const masas=`<path d="M40 40h470v326H40z"/>
     <path d="M232 366h86v54h-86zM158 420h234v30H158z"/>
-    <path d="M580 206h232a36 36 0 0 1 36 36v112a36 36 0 0 1-36 36h-68l-38-38h-20l-38 38h-68a36 36 0 0 1-36-36V242a36 36 0 0 1 36-36z"/>
-  </g>
+    <path d="M580 206h232a36 36 0 0 1 36 36v112a36 36 0 0 1-36 36h-68l-38-38h-20l-38 38h-68a36 36 0 0 1-36-36V242a36 36 0 0 1 36-36z"/>`;
+  return `<svg viewBox="-20 -20 900 500" xmlns="${SVGNS}" style="width:100%;height:auto"
+     stroke-linejoin="round" stroke-linecap="round">
+  ${cuerpoDefs('cuV')}
+  ${conBorde('cuV',masas)}
   <g fill="none" stroke="#fff" stroke-width="5">
     <path d="M40 40h470v326H40z"/><path d="M40 100h470"/>
     <path d="M92 310h110v-80h112v-66h122"/>

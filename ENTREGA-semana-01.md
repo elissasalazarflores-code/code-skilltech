@@ -45,43 +45,81 @@ funciona sola, cierre con claim y logo.
 
 ---
 
-## 3. Decisiones de dirección de arte
+## 3. Dirección de arte: de rojo plano a escena iluminada
 
-**La trama facetada se generó, no se dibujó a mano.** Es una malla triangular con los
-vértices desplazados y luz calculada por faceta, en rojos tono sobre tono. Se disuelve en
-el rojo plano sin costura. Está en `sistema/recursos.js` con semilla fija: la misma semilla
-da siempre la misma trama, así que las piezas son reproducibles.
+La primera vuelta se apegó literalmente al «rojo plano #CB151D» del lineamiento y quedó
+demasiado plana frente a las referencias. Esta versión usa el lenguaje de las referencias:
+**fondo oscuro con un foco de luz, objetos con volumen real, vidrio, viñeta y grano.**
 
-**La tarjeta con cruz de mira** quedó como borde de 2 px con cruces de registro que montan
-las cuatro esquinas. Sin relleno, para que no compita con el rojo.
+El rojo de marca sigue siendo el color de la escena; lo que cambió es que ahora tiene
+una fuente de luz y una caída a negro en lugar de un plano uniforme.
 
-**Profundidad sin romper el rojo plano.** Las referencias que compartiste tienen mucho
-brillo y volumen; la guía pide rojo plano. El equilibrio fue dejar el fondo plano y poner
-todo el relieve en la trama facetada más una viñeta muy suave. Si quieres ir más cerca de
-las referencias, el parámetro `fuerza` de la trama lo sube sin tocar nada más.
+### Objetos 3D renderizados, no ilustrados
 
-**Jerarquía de los textos de las láminas.** Los textos de la pestaña *Láminas* van
-completos y palabra por palabra; solo los partí en dos niveles tipográficos (gancho en
-Montserrat, apoyo en IBM Plex) para que se lean en celular.
+Los objetos de vidrio se **renderizan por raymarching** con un shader propio
+(`sistema/3d/`), no son gradientes simulados: hay refracción con tres índices —de ahí la
+dispersión de color en los cantos—, reflexión total interna, absorción Beer-Lambert y
+sombra suave.
+
+| Objeto | Qué es | Dónde se usa |
+|---|---|---|
+| `cristal.png` | Gema tallada: mesa, corona, cintura y pabellón, con facetas repetidas a 8 y 16 caras. Es la **trama facetada del lineamiento llevada a volumen** | Pieza 1 y cierre del carrusel |
+| `engrane.png` | Engrane de vidrio, 14 dientes | Portada del carrusel de Lógica |
+| `equis.png` | **X de LabXperience** en volumen, con cantos biselados | Portada de artículo |
+| `flotantes.png` | Cápsulas y esferas sueltas para profundidad de campo | Fondos desenfocados |
+
+Se regeneran con:
+
+```bash
+node sistema/3d/render3d.js sistema/3d/trabajos.json
+```
+
+### Capas de la escena
+
+Cada pieza se arma con las mismas capas, en orden: `escena` (foco radial que cae a negro)
+· `haz` (el rayo que entra en cuadro) · objeto 3D con su `bloom` · contenido ·
+`vineta` (sella los bordes) · `grano` (tile de ruido de 256 px que quita el acabado vectorial).
+
+- **Vidrio esmerilado** (`.vidrio`): `backdrop-filter` con blur, borde claro de 1.5 px y
+  luz interior. Es la tarjeta del testimonio y la del diagrama escalera.
+- **Titulares con caída de luz** (`.luzt`): degradado de blanco a rosa apagado recortado
+  sobre el texto, con sombra proyectada. Es lo que les da peso.
+- **El equipo técnico** ya no es mancha negra plana: tiene degradado de cuerpo, halo rojo
+  desenfocado del lado de la luz y sombra de contacto en el piso.
+- **Tipografía fantasma** (`.fantasma`): el eco monumental en contorno detrás de la escena.
+
+### Qué se conserva del lineamiento
+
+Margen de seguridad de 80 px · ningún texto por debajo de 28 px · logo siempre sin slogan ·
+tipografía monumental Montserrat con IBM Plex Sans de apoyo · tarjeta de borde fino con
+cruz de mira (sigue disponible como `.mira`) · línea de tiempo en círculos · láminas
+numeradas · portada que funciona sola · cierre con claim y logo.
+
+### Qué se apartó del lineamiento
+
+**El «rojo plano» ya no es plano.** Es la decisión central de esta vuelta y es deliberada.
+Si el brand guideline tiene que ganar sobre las referencias, se revierte bajando el foco
+de la escena a un color sólido: es un cambio de una línea en `sistema/sistema.css`.
 
 ---
 
-## 4. Lo que me aparté de la guía, y por qué
+## 4. Lo que falta validar
 
 **Láminas 3 y 4 del carrusel.** La guía pide foto de equipo real recortado en negro.
 No tengo acceso al catálogo fotográfico de SkillTech y la guía prohíbe stock, así que
 dibujé **ilustración técnica original**: un entrenador de automatización sobre bastidor
 rodante (PLC con bornes, HMI, regleta, botonera y paro de emergencia) y un puesto de
-simulación con visor de RV. Masas en negro y línea blanca, coherente con el diagrama de
-la lámina 2.
+simulación con visor de RV. Cuerpo con degradado, línea blanca y halo rojo del lado de
+la luz, para que queden dentro de la escena y no encima de ella.
 
 Quedan bien como están, y además dan una lámina consistente con el resto. Si prefieres
 foto real, el layout está hecho para sustituirla: el bloque de ilustración se cambia por
 la foto y el texto no se mueve.
 
 **X de LabXperience.** Es recurso exclusivo de LabXperience y no venía en los archivos.
-La construí geométrica, con cortes rectos y un brazo en rojo profundo para que se lea el
-cruce. **Hay que validarla contra el asset oficial** antes de publicar.
+La modelé en volumen —dos brazos biselados de vidrio rojo, renderizados con el mismo
+shader que los demás objetos. **Hay que validarla contra el asset oficial** antes de
+publicar; la silueta es la que habría que respetar.
 
 **Pieza 2, el caso UAEH.** La guía dice que no se diseña hasta tener la cita aprobada, así
 que la entrego como **maqueta**: la foto va marcada como pendiente, la cita es

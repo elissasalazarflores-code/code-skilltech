@@ -1,30 +1,31 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><title>03 · Lógica — 5/5 cierre</title>
 <link rel="stylesheet" href="../../sistema/sistema.css">
-<style>.arte{width:1080px;height:1350px}.claim-m{font-size:104px}
- .cats{display:flex;flex-direction:column;gap:26px;margin-top:56px}
- .cat{display:flex;align-items:center;gap:20px}
- .cat i{width:11px;height:11px;background:#fff;transform:rotate(45deg);flex:none;opacity:.85}</style></head><body>
-<div class="arte" id="a"><div class="vineta"></div>
+<style>
+  .arte{width:1080px;height:1350px}
+  .escena{--fx:24%;--fy:22%}
+  .claim-m{font-size:100px}
+  .obj{right:-230px;bottom:-190px;width:720px}
+  .haz{left:-20%;top:-34%;width:150%;height:120%;--ha:106deg}
+  .cats{display:flex;flex-direction:column;align-items:flex-start;gap:20px;margin-top:52px}
+</style></head><body>
+<div class="arte" id="a">
+  <div class="escena"></div><div class="haz"></div>
+  <div class="objeto obj"><div class="bloom"><img src="../../salidas/3d/cristal.png" alt=""></div>
+    <img src="../../salidas/3d/cristal.png" alt=""></div>
+  <div class="vineta"></div><div class="grano"></div>
+
   <div class="lienzo">
-    <div style="display:flex;align-items:center;gap:22px">
-      <span style="width:15px;height:15px;background:#fff;transform:rotate(45deg);flex:none"></span>
-      <span class="epigrafe">Día Mundial de la Lógica</span></div>
+    <div class="sello"><i></i><span class="epigrafe">Día Mundial de la Lógica</span></div>
     <div style="flex:1"></div>
-    <h2 class="mon claim-m">Tecnología real,<br>habilidades reales.</h2>
-    <div class="regla" style="margin:60px 0 0"></div>
+    <h2 class="mon luzt claim-m">Tecnología real,<br>habilidades reales.</h2>
     <div class="cats">
-      <div class="cat"><i></i><span class="cuerpo-m" style="font-size:34px">Electrotecnología</span></div>
-      <div class="cat"><i></i><span class="cuerpo-m" style="font-size:34px">Automatización y control</span></div>
-      <div class="cat"><i></i><span class="cuerpo-m" style="font-size:34px">Simulación y realidad virtual</span></div>
+      <span class="ficha"><i></i><span class="cuerpo-m">Electrotecnología</span></span>
+      <span class="ficha"><i></i><span class="cuerpo-m">Automatización y control</span></span>
+      <span class="ficha"><i></i><span class="cuerpo-m">Simulación y realidad virtual</span></span>
     </div>
     <div style="flex:1"></div>
     <div class="regla" style="margin-bottom:46px"></div>
     <!--LOGO-BLANCO-->
   </div>
   <div class="folio">5 / 5</div>
-</div>
-<script>function montar(){
-  pon('#a', facetas({w:1080,h:1350,seed:3310,cols:11,rows:14,luz:[.90,.94],fuerza:1.1,ancla:[1,1],radio:.58}));
-  document.querySelector('.facetas').style.cssText='position:absolute;inset:0';
-  document.querySelector('.logo').classList.add('g');}
-</script></body></html>
+</div></body></html>

@@ -3,32 +3,43 @@
 <link rel="stylesheet" href="../../sistema/sistema.css">
 <style>
   .arte{width:1080px;height:1350px}
-  .claim{font-size:146px;line-height:.90}
-  .sello{display:flex;align-items:center;gap:22px}
-  .sello .pt{width:15px;height:15px;background:#fff;transform:rotate(45deg);flex:none}
+  .escena{--fx:76%;--fy:10%}
+  .claim{font-size:134px}
+  .obj{right:-96px;top:150px;width:780px}
+  .haz{left:-30%;top:-34%;width:150%;height:120%;--ha:118deg}
 </style></head><body>
 <div class="arte" id="a">
+  <div class="escena"></div>
+  <div class="haz"></div>
+
+  <div class="objeto obj">
+    <div class="bloom"><img src="../../salidas/3d/cristal.png" alt=""></div>
+    <img src="../../salidas/3d/cristal.png" alt="">
+  </div>
+
   <div class="vineta"></div>
+  <div class="grano"></div>
 
   <div class="lienzo">
-    <div class="sello"><span class="pt"></span><span class="epigrafe">SkillTech &nbsp;·&nbsp; Desde 2011</span></div>
-
+    <div class="sello"><i></i><span class="epigrafe">SkillTech &nbsp;·&nbsp; Desde 2011</span></div>
     <div style="flex:1"></div>
-
-    <h1 class="mon claim">Tecnología<br>que forma<br>habilidades.</h1>
-
-    <div class="regla" style="margin:68px 0 40px"></div>
-
+    <h1 class="mon luzt claim">Tecnología<br>que forma<br>habilidades.</h1>
+    <div class="regla" style="margin:66px 0 40px"></div>
     <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:40px">
-      <p class="dato" style="max-width:600px">
-        ISO 9001:2015<br>12 categorías de solución
-      </p>
+      <p class="dato" style="max-width:600px">ISO 9001:2015<br>12 categorías de solución</p>
       <!--LOGO-BLANCO-->
     </div>
   </div>
 </div>
+<script src="../../sistema/recursos.js"></script>
 <script>
-function montar(){ pon('#a', facetas({w:1080,h:1350,seed:1931,cols:11,rows:14,luz:[.90,.04],fuerza:1.15,ancla:[1,0],radio:.62}));
-  document.querySelector('.facetas').style.cssText='position:absolute;inset:0'; }
-</script>
-</body></html>
+function montar(){
+  // la trama facetada queda como malla fina sobre la escena
+  pon('#a', facetas({w:1080,h:1350,cols:11,rows:14,seed:1931,luz:[.86,.06],
+       ancla:[1,0],radio:.68,reja:1.0}));
+  const f=document.querySelector('.facetas');
+  f.style.cssText='position:absolute;inset:0;z-index:3;opacity:.30;mix-blend-mode:screen';
+  f.querySelectorAll('polygon').forEach(p=>{ if(p.getAttribute('fill')!=='none') p.remove(); });
+}
+montar();
+</script></body></html>

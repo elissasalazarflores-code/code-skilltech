@@ -9,11 +9,19 @@ Piezas de redes sociales a partir de `SkillTech - Dirección de arte enero 2027.
 - `salidas/semana-01/` — artes finales (PNG + el PDF del carrusel).
 - `contenido/` — copies de LinkedIn y Facebook, y el artículo del 15 de enero.
 - `sistema/` — sistema gráfico: tokens, recursos generativos y los exportadores.
+- `sistema/3d/` — shader de raymarching y renderizador de los objetos de vidrio.
+- `salidas/3d/` — los objetos 3D ya renderizados (PNG con transparencia).
 
 ## Exportar
 
 ```bash
 node sistema/render.js piezas/semana-01 salidas/semana-01
+```
+
+Para volver a renderizar los objetos de vidrio (raymarching en WebGL 2):
+
+```bash
+node sistema/3d/render3d.js sistema/3d/trabajos.json
 ```
 
 Requiere Playwright con Chromium y las tipografías Montserrat e IBM Plex Sans

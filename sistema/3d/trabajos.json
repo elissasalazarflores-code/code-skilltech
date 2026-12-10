@@ -1,0 +1,10 @@
+[
+ {"w":1180,"h":1180,"modo":0,"luz":[-0.52,0.66,0.54],"tinte":[0.26,2.5,2.15],"rot":0.72,"muestras":3,
+  "salida":"salidas/3d/cristal.png"},
+ {"w":1180,"h":1180,"modo":1,"luz":[-0.50,0.62,0.60],"tinte":[0.24,2.4,2.05],"rot":0.46,"muestras":3,
+  "salida":"salidas/3d/engrane.png"},
+ {"w":1080,"h":1350,"modo":2,"luz":[-0.55,0.60,0.58],"tinte":[0.28,2.6,2.2],"rot":0.38,"muestras":2,
+  "salida":"salidas/3d/flotantes.png"},
+ {"w":1180,"h":1180,"modo":3,"luz":[-0.46,0.60,0.64],"tinte":[0.22,2.3,2.0],"rot":0.30,"muestras":3,
+  "salida":"salidas/3d/equis.png"}
+]

@@ -1,6 +1,7 @@
 /* ============================================================
    SkillTech · Sistema de dirección de arte · Enero 2027
-   Versión A (académico) y Versión B (industria)
+   Versión A — precisión técnica, escena cinematográfica
+   Rojo de marca sobre negro, foco de luz, vidrio, volumen y grano.
    ============================================================ */
 
 @font-face{font-family:'Montserrat';src:url('montserrat.ttf') format('truetype');
@@ -9,102 +10,191 @@
   font-weight:100 700;font-display:block}
 
 :root{
-  --rojo:#CB151D;          /* rojo SkillTech de las piezas */
-  --rojo-hondo:#8E0E14;    /* facetas en sombra */
-  --rojo-alto:#E8343B;     /* facetas en luz */
+  --rojo:#CB151D;
+  --rojo-luz:#F0323C;
+  --rojo-hondo:#6E0A10;
+  --tinta:#0C0203;        /* negro con tinte rojo: la base de la escena */
   --negro:#191919;
   --blanco:#FFFFFF;
-  --margen:80px;           /* margen de seguridad */
-  --hairline:rgba(255,255,255,.46);
+  --margen:80px;
+  --hairline:rgba(255,255,255,.34);
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{background:#2a2a2a}
+html,body{background:#17171a}
 
-/* ---------- Lienzo ---------- */
+/* ============================================================
+   LIENZO Y ESCENA
+   ============================================================ */
 .arte{
-  position:relative;overflow:hidden;
-  background:var(--rojo);
+  position:relative;overflow:hidden;isolation:isolate;
+  background:var(--tinta);
   color:var(--blanco);
   font-family:'IBM Plex Sans',sans-serif;
   -webkit-font-smoothing:antialiased;
   text-rendering:geometricPrecision;
 }
-.arte.negro{background:var(--negro)}
-.arte.claro{background:var(--blanco);color:var(--negro)}
+.lienzo{position:absolute;inset:var(--margen);display:flex;flex-direction:column;z-index:6}
 
-/* capa de contenido respetando el margen de seguridad */
-.lienzo{position:absolute;inset:var(--margen);display:flex;flex-direction:column}
+/* --- Escena roja: el foco abre la pieza y cae a negro --- */
+.escena{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(118% 88% at var(--fx,24%) var(--fy,14%),
+      var(--rojo-luz) 0%, var(--rojo) 17%, #9C1016 38%, #43070B 62%, var(--tinta) 86%),
+    var(--tinta);
+}
+/* --- Escena negra: la luz solo insinúa --- */
+.arte.noche .escena{
+  background:
+    radial-gradient(88% 68% at var(--fx,72%) var(--fy,40%),
+      rgba(203,21,29,.80) 0%, rgba(140,14,20,.42) 28%, rgba(60,6,10,.16) 54%, rgba(12,2,3,0) 76%),
+    #0A0203;
+}
 
-/* ---------- Tipografía ---------- */
-.mon{font-family:'Montserrat',sans-serif;font-weight:900;letter-spacing:-.025em;line-height:.92}
+/* --- Haz de luz: el rayo que entra en cuadro --- */
+.haz{position:absolute;z-index:1;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(var(--ha,112deg),
+    rgba(255,150,150,0) 0%, rgba(255,120,120,.17) 44%,
+    rgba(255,140,140,.26) 52%, rgba(255,120,120,.10) 60%, rgba(255,150,150,0) 100%);
+  filter:blur(26px)}
+
+/* --- Viñeta: sella los bordes --- */
+.vineta{position:absolute;inset:0;z-index:5;pointer-events:none;
+  background:
+    radial-gradient(102% 76% at 50% 44%, rgba(0,0,0,0) 44%, rgba(0,0,0,.52) 82%, rgba(0,0,0,.80) 100%),
+    linear-gradient(to bottom, rgba(0,0,0,.34) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 62%, rgba(0,0,0,.50) 100%);
+}
+
+/* --- Grano de película: quita el acabado vectorial --- */
+.grano{position:absolute;inset:0;z-index:8;pointer-events:none;opacity:.42;
+  background-image:url('grano.png');background-size:256px 256px;
+  mix-blend-mode:overlay}
+
+/* ============================================================
+   OBJETOS 3D
+   ============================================================ */
+.objeto{position:absolute;z-index:2;pointer-events:none}
+.objeto img{display:block;width:100%;height:auto}
+/* resplandor: el mismo render desenfocado por debajo */
+.objeto .bloom{position:absolute;inset:-14%;z-index:-1;filter:blur(58px) saturate(150%);
+  opacity:.85;mix-blend-mode:screen}
+.objeto .bloom img{width:100%}
+.objeto.suave img{filter:blur(2px)}
+.objeto.fondo{opacity:.66;filter:blur(5px)}        /* profundidad de campo */
+
+/* ============================================================
+   TIPOGRAFÍA
+   ============================================================ */
+.mon{font-family:'Montserrat',sans-serif;font-weight:900;letter-spacing:-.028em;line-height:.90}
 .mon-xb{font-family:'Montserrat',sans-serif;font-weight:800;letter-spacing:-.02em;line-height:.98}
-.plex{font-family:'IBM Plex Sans',sans-serif}
 
-.claim      {font-size:128px}
-.claim-l    {font-size:104px}
-.claim-m    {font-size:82px}
-.claim-s    {font-size:62px}
-.cifra      {font-size:260px;letter-spacing:-.045em;line-height:.82}
+/* titular con caída de luz: claro arriba, apagado abajo */
+.luzt{background:linear-gradient(177deg,#FFFFFF 6%,#FFF2F2 38%,#E9C9CB 78%,#C9989B 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 18px 42px rgba(0,0,0,.62)) drop-shadow(0 2px 0 rgba(255,255,255,.12))}
 
-.epigrafe{font-size:28px;font-weight:500;letter-spacing:.17em;text-transform:uppercase;
-  line-height:1.2;opacity:.9}
-.cuerpo{font-size:33px;font-weight:400;line-height:1.46}
-.cuerpo-m{font-size:33px;font-weight:500;line-height:1.46}
-.dato{font-size:29px;font-weight:500;line-height:1.5;letter-spacing:.01em}
-.rojo{color:var(--rojo)}
-.tenue{opacity:.74}
+.claim{font-size:132px}
+.claim-l{font-size:108px}
+.claim-m{font-size:86px}
+.cifra{font-size:252px;letter-spacing:-.05em;line-height:.82}
 
-/* ---------- Regla fina ---------- */
-.regla{height:2px;background:var(--hairline);width:100%}
-.regla.corta{width:168px;background:var(--blanco);height:3px}
+.epigrafe{font-size:28px;font-weight:500;letter-spacing:.19em;text-transform:uppercase;
+  line-height:1.2;color:rgba(255,255,255,.80)}
+.cuerpo{font-size:33px;font-weight:400;line-height:1.48;color:rgba(255,255,255,.90);
+  text-shadow:0 2px 16px rgba(0,0,0,.5)}
+.cuerpo-m{font-size:33px;font-weight:500;line-height:1.48;color:rgba(255,255,255,.93)}
+.dato{font-size:29px;font-weight:500;line-height:1.5;color:rgba(255,255,255,.88);
+  text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.tenue{color:rgba(255,255,255,.62)}
+.rojo{color:var(--rojo-luz)}
 
-/* ---------- Tarjeta de borde fino con cruz de mira ---------- */
-.mira{position:relative;border:2px solid var(--hairline);padding:48px 52px}
+/* tipografía fantasma: el eco monumental detrás de la escena */
+.fantasma{position:absolute;z-index:1;pointer-events:none;
+  font-family:'Montserrat',sans-serif;font-weight:900;letter-spacing:-.04em;line-height:.82;
+  color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.12);
+  text-transform:uppercase;white-space:nowrap}
+.fantasma.lleno{-webkit-text-stroke:0;color:rgba(255,255,255,.055)}
+
+/* ============================================================
+   REGLAS, TARJETAS DE VIDRIO Y CRUZ DE MIRA
+   ============================================================ */
+.regla{height:1.5px;width:100%;
+  background:linear-gradient(90deg,rgba(255,255,255,.62),rgba(255,255,255,.10))}
+.regla.corta{width:168px;height:3px;background:var(--blanco)}
+
+/* vidrio esmerilado */
+.vidrio{position:relative;border-radius:34px;
+  background:linear-gradient(152deg,rgba(255,255,255,.115),rgba(255,255,255,.028) 58%,rgba(255,255,255,.055));
+  backdrop-filter:blur(30px) saturate(135%);
+  -webkit-backdrop-filter:blur(30px) saturate(135%);
+  border:1.5px solid rgba(255,255,255,.20);
+  box-shadow:0 44px 96px rgba(0,0,0,.58), 0 2px 0 rgba(255,255,255,.10) inset,
+             0 -30px 60px rgba(203,21,29,.16) inset;
+  padding:52px 56px}
+
+/* tarjeta técnica de borde fino con cruz de mira */
+.mira{position:relative;border:1.5px solid var(--hairline);padding:48px 52px}
 .mira::before,.mira::after,
 .mira>.mira-b::before,.mira>.mira-b::after{
   content:'';position:absolute;width:26px;height:26px;
   background:
-    linear-gradient(var(--blanco),var(--blanco)) center/100% 2px no-repeat,
-    linear-gradient(var(--blanco),var(--blanco)) center/2px 100% no-repeat;
-}
-.mira::before{left:-14px;top:-14px}
-.mira::after{right:-14px;top:-14px}
-.mira>.mira-b::before{left:-14px;bottom:-14px}
-.mira>.mira-b::after{right:-14px;bottom:-14px}
+    linear-gradient(var(--blanco),var(--blanco)) center/100% 1.5px no-repeat,
+    linear-gradient(var(--blanco),var(--blanco)) center/1.5px 100% no-repeat;
+  opacity:.85}
+.mira::before{left:-13px;top:-13px}
+.mira::after{right:-13px;top:-13px}
+.mira>.mira-b::before{left:-13px;bottom:-13px}
+.mira>.mira-b::after{right:-13px;bottom:-13px}
 .mira>.mira-b{position:absolute;inset:0;pointer-events:none}
 
-/* ---------- Línea de tiempo en círculos ---------- */
-.linea-tiempo{display:flex;align-items:center;gap:0}
-.lt-c{width:58px;height:58px;border-radius:50%;border:3px solid var(--hairline);
+/* ficha de vidrio para listas */
+.ficha{display:inline-flex;align-items:center;gap:18px;padding:18px 30px;border-radius:999px;
+  background:rgba(255,255,255,.07);backdrop-filter:blur(18px);
+  border:1.5px solid rgba(255,255,255,.17);
+  box-shadow:0 16px 40px rgba(0,0,0,.4), 0 1px 0 rgba(255,255,255,.12) inset}
+.ficha i{width:11px;height:11px;background:var(--rojo-luz);transform:rotate(45deg);flex:none;
+  box-shadow:0 0 16px var(--rojo-luz)}
+
+/* línea de tiempo en círculos */
+.linea-tiempo{display:flex;align-items:center}
+.lt-c{width:58px;height:58px;border-radius:50%;border:2px solid rgba(255,255,255,.38);
   flex:none;display:flex;align-items:center;justify-content:center;
-  font-family:'IBM Plex Sans';font-size:28px;font-weight:600;color:rgba(255,255,255,.55)}
-.lt-c.on{background:var(--blanco);border-color:var(--blanco);color:var(--rojo)}
-.lt-l{height:3px;background:var(--hairline);flex:1}
+  font-family:'IBM Plex Sans';font-size:28px;font-weight:600;color:rgba(255,255,255,.62)}
+.lt-c.on{background:var(--blanco);border-color:var(--blanco);color:var(--rojo);
+  box-shadow:0 0 34px rgba(255,255,255,.45)}
+.lt-l{height:2px;background:rgba(255,255,255,.26);flex:1}
 
-/* ---------- Numeración de lámina ---------- */
-.folio{position:absolute;right:var(--margen);bottom:var(--margen);
-  font-family:'IBM Plex Sans';font-size:28px;font-weight:600;letter-spacing:.1em;opacity:.78}
+/* rótulo de sección */
+.sello{display:flex;align-items:center;gap:20px}
+.sello i{width:14px;height:14px;background:var(--rojo-luz);transform:rotate(45deg);flex:none;
+  box-shadow:0 0 20px rgba(240,50,60,.9)}
+.sello.blanco i{background:#fff;box-shadow:0 0 20px rgba(255,255,255,.7)}
 
-/* ---------- Logo ---------- */
-.logo{height:58px;width:213px;display:block;flex:none}
+.folio{position:absolute;right:var(--margen);bottom:var(--margen);z-index:7;
+  font-family:'IBM Plex Sans';font-size:28px;font-weight:600;letter-spacing:.1em;
+  color:rgba(255,255,255,.70)}
+
+/* ============================================================
+   LOGO E ILUSTRACIÓN TÉCNICA
+   ============================================================ */
+.logo{height:58px;width:213px;display:block;flex:none;
+  filter:drop-shadow(0 8px 26px rgba(0,0,0,.6))}
 .logo.g{height:76px;width:279px}
-.logo.p{height:46px;width:169px}
+.logo.p{height:50px;width:184px}
 
-/* ---------- Capas de profundidad ---------- */
-.facetas{position:absolute;pointer-events:none}
-.brillo{position:absolute;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(255,255,255,.17),rgba(255,255,255,0) 72%)}
-.vineta{position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(120% 95% at 22% 12%,rgba(255,255,255,.10),rgba(0,0,0,0) 46%),
-             radial-gradient(130% 110% at 78% 104%,rgba(0,0,0,.34),rgba(0,0,0,0) 58%)}
-.arte.negro .vineta{
-  background:radial-gradient(90% 80% at 76% 44%,rgba(203,21,29,.30),rgba(0,0,0,0) 62%)}
+/* el equipo deja de ser mancha plana: luz de borde y reflejo */
+.equipo{position:relative}
+.equipo svg{filter:drop-shadow(0 38px 64px rgba(0,0,0,.76)) drop-shadow(0 0 60px rgba(0,0,0,.45))}
+.equipo .foco{position:absolute;inset:-26% -14%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(240,50,60,.60),rgba(240,50,60,0) 70%);
+  filter:blur(34px)}
+.equipo .piso{position:absolute;left:8%;right:8%;top:99%;height:80px;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(0,0,0,.62),rgba(0,0,0,0) 76%);filter:blur(14px)}
 
-/* ---------- Marco de foto pendiente ---------- */
-.pendiente{position:relative;background:
-   repeating-linear-gradient(135deg,rgba(0,0,0,.20) 0 22px,rgba(0,0,0,.10) 22px 44px);
-   border:2px dashed rgba(255,255,255,.42);
-   display:flex;align-items:center;justify-content:center;text-align:center}
-.pendiente .et{font-family:'IBM Plex Sans';font-size:29px;font-weight:600;
-   letter-spacing:.1em;text-transform:uppercase;line-height:1.6;opacity:.95;padding:0 40px}
+/* marco de foto pendiente */
+.pendiente{position:relative;
+  background:repeating-linear-gradient(135deg,rgba(0,0,0,.34) 0 22px,rgba(0,0,0,.14) 22px 44px);
+  border:1.5px dashed rgba(255,255,255,.34);
+  display:flex;align-items:center;justify-content:center;text-align:center}
+.pendiente .et{font-family:'IBM Plex Sans';font-size:29px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;line-height:1.6;padding:0 40px;color:rgba(255,255,255,.9)}

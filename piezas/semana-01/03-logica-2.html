@@ -1,13 +1,22 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><title>03 · Lógica — 2/5</title>
 <link rel="stylesheet" href="../../sistema/sistema.css">
-<style>.arte{width:1080px;height:1350px}
- .hook{font-size:86px}
- .caja{margin:52px 0;padding:64px 56px 56px}</style></head><body>
-<div class="arte" id="a"><div class="vineta"></div>
+<style>
+  .arte{width:1080px;height:1350px}
+  .escena{--fx:50%;--fy:44%}
+  .hook{font-size:88px}
+  .caja{margin:56px 0;padding:70px 58px 62px}
+  .caja svg{filter:drop-shadow(0 0 26px rgba(255,170,170,.45))}
+</style></head><body>
+<div class="arte noche" id="a">
+  <div class="escena"></div>
+  <div class="objeto fondo" style="right:-240px;bottom:-320px;width:820px">
+    <img src="../../salidas/3d/flotantes.png" alt=""></div>
+  <div class="vineta"></div><div class="grano"></div>
+
   <div class="lienzo">
-    <h2 class="mon hook">Si A y B,<br>entonces C.</h2>
+    <h2 class="mon luzt hook">Si A y B,<br>entonces C.</h2>
     <div style="flex:1;display:flex;align-items:center">
-      <div class="mira caja" style="width:100%"><div class="mira-b"></div><div id="dia"></div></div>
+      <div class="vidrio caja" style="width:100%"><div id="dia"></div></div>
     </div>
     <p class="cuerpo" style="max-width:860px">
       Así piensa un controlador lógico programable <strong style="font-weight:600">(PLC)</strong>.</p>
@@ -15,8 +24,6 @@
   </div>
   <div class="folio">2 / 5</div>
 </div>
-<script>function montar(){
-  pon('#a', facetas({w:1080,h:1350,seed:983,cols:11,rows:14,luz:[.92,.06],fuerza:1.0,ancla:[1,0],radio:.46,reja:.22}));
-  document.querySelector('.facetas').style.cssText='position:absolute;inset:0';
-  document.getElementById('dia').innerHTML = escalera();}
-</script></body></html>
+<script src="../../sistema/recursos.js"></script>
+<script>function montar(){ document.getElementById('dia').innerHTML = escalera(); } montar();</script>
+</body></html>
