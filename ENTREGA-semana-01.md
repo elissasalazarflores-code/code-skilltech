@@ -103,7 +103,30 @@ de la escena a un color sólido: es un cambio de una línea en `sistema/sistema.
 
 ---
 
-## 4. Lo que falta validar
+## 4. Cómo presentarlo
+
+`mockup/SkillTech-semana-01-presentacion.html` es un deck de 11 diapositivas pensado para
+mostrarlo en una junta: cada arte aparece dentro de un mockup de LinkedIn —tarjeta de
+escritorio para las imágenes sueltas, teléfono para el carrusel— con la ficha de la pieza
+y las decisiones de arte al lado.
+
+| | |
+|---|---|
+| Archivo | Uno solo: fuentes, logos y artes van incrustados. No necesita internet ni carpeta de recursos |
+| Peso | 1.1 MB. Se puede enviar por correo |
+| Teclado | `←` `→` o espacio para avanzar · `G` índice · `F` pantalla completa · `Esc` cerrar |
+| Ratón | Rueda o arrastre para avanzar. Clic en cualquier arte para verla grande |
+| Carrusel | Avanza solo mientras esa diapositiva está en pantalla; las miniaturas y las flechas del teléfono lo llevan a mano |
+| PDF | `mockup/SkillTech-semana-01-presentacion.pdf`, 11 páginas apaisadas, por si hay que repartirlo |
+
+Las diapositivas son: portada · el cambio de dirección · el logo · los objetos de vidrio ·
+los cuatro posts, uno por diapositiva · la semana completa · lo que falta · el cierre con
+la semana 2.
+
+Para rearmarlo después de cambiar un arte: `python3 mockup/armar.py`, y `node mockup/pdf.js`
+si también hace falta el PDF.
+
+## 5. Lo que falta validar
 
 **Láminas 3 y 4 del carrusel.** La guía pide foto de equipo real recortado en negro.
 No tengo acceso al catálogo fotográfico de SkillTech y la guía prohíbe stock, así que
@@ -127,7 +150,7 @@ representativa y el crédito dice «Nombre Apellido · Cargo». No publicar así
 
 ---
 
-## 5. Lo que falta antes de publicar
+## 6. Lo que falta antes de publicar
 
 | Pieza | Qué falta | De quién depende |
 |---|---|---|
@@ -143,7 +166,7 @@ sello de la casa certificadora.
 
 ---
 
-## 6. Contenido
+## 7. Contenido
 
 - `contenido/semana-01-copies.md` — copies de LinkedIn y Facebook para las 4 publicaciones.
 - `contenido/semana-01-articulo-labxperience.md` — el artículo completo (≈740 palabras),
@@ -151,7 +174,7 @@ sello de la casa certificadora.
 
 ---
 
-## 7. Cómo editar y volver a exportar
+## 8. Cómo editar y volver a exportar
 
 Las artes son HTML + CSS, no imágenes planas: se edita el texto y se vuelve a exportar.
 

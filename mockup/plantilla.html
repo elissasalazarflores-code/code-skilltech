@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkillTech · Dirección de arte · Enero 2027, semana 1</title>
+<style>
+/* ============================================================
+   SkillTech · deck de presentación
+   Un solo archivo: fuentes, artes y grano van incrustados.
+   Teclado: ← → espacio · inicio/fin · G índice · F pantalla completa
+   ============================================================ */
+@font-face{font-family:Mon;src:url(data:font/woff2;base64,{{FONT_MON}}) format('woff2');
+  font-weight:100 900;font-display:block}
+@font-face{font-family:Plex;src:url(data:font/woff2;base64,{{FONT_PLEX}}) format('woff2');
+  font-weight:100 700;font-display:block}
+
+:root{
+  --rojo:#CB151D; --rojo-luz:#F0323C; --rojo-hondo:#6E0A10;
+  --tinta:#0A0203; --carbon:#140508;
+  --hueso:#FFFFFF; --niebla:rgba(255,255,255,.62); --humo:rgba(255,255,255,.40);
+  --hair:rgba(255,255,255,.13); --hair2:rgba(255,255,255,.22);
+  --W:1600px; --H:900px; --m:88px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+html,body{height:100%}
+body{background:#060102;color:var(--hueso);font-family:Plex,system-ui,sans-serif;
+  overflow:hidden;cursor:default}
+.mon{font-family:Mon,system-ui,sans-serif}
+
+/* ---------- escenario ---------- */
+#escenario{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+#pista{width:var(--W);height:var(--H);position:relative;transform-origin:center center}
+
+.d{position:absolute;inset:0;width:var(--W);height:var(--H);overflow:hidden;
+  background:var(--tinta);opacity:0;pointer-events:none;
+  transition:opacity .42s ease}
+.d.on{opacity:1;pointer-events:auto;z-index:2}
+.d.prev{z-index:1}
+
+/* luz de escena, igual que en los artes */
+.foco{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(96% 76% at var(--fx,78%) var(--fy,16%),
+    rgba(240,50,60,.46) 0%, rgba(176,18,26,.26) 26%, rgba(78,8,13,.11) 52%, rgba(10,2,3,0) 76%)}
+.vineta{position:absolute;inset:0;z-index:6;pointer-events:none;
+  background:radial-gradient(120% 96% at 50% 46%, rgba(0,0,0,0) 46%, rgba(0,0,0,.42) 86%, rgba(0,0,0,.66) 100%)}
+.grano{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:.30;
+  background-image:url(data:image/png;base64,{{GRANO}});background-size:256px 256px;
+  mix-blend-mode:overlay}
+.cuerpo{position:absolute;inset:0;z-index:4;padding:var(--m);display:flex;flex-direction:column}
+
+/* ---------- tipografía del deck ---------- */
+.ceja{font-family:Mon,sans-serif;font-weight:700;font-size:15px;letter-spacing:.26em;
+  text-transform:uppercase;color:rgba(255,255,255,.70)}
+.ceja i{font-style:normal;color:var(--rojo-luz)}
+h1.t{font-family:Mon,sans-serif;font-weight:800;font-size:92px;line-height:.96;letter-spacing:-.025em}
+h2.t{font-family:Mon,sans-serif;font-weight:800;font-size:54px;line-height:1.0;letter-spacing:-.02em}
+h3.t{font-family:Mon,sans-serif;font-weight:700;font-size:25px;line-height:1.14;letter-spacing:-.01em}
+.luz{background:linear-gradient(176deg,#fff 10%,#FFF1F1 46%,#E6C4C6 84%,#C7979A 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 14px 34px rgba(0,0,0,.55))}
+p.c{font-size:19px;line-height:1.58;color:var(--niebla);max-width:62ch}
+p.c b,.fz b{color:#fff;font-weight:600}
+.pie{font-size:14.5px;line-height:1.5;color:var(--humo)}
+.regla{height:1px;background:linear-gradient(90deg,var(--rojo-luz),rgba(240,50,60,.08) 72%,transparent)}
+.hr{height:1px;background:var(--hair)}
+
+/* fichas */
+.fz{display:grid;grid-template-columns:auto 1fr;gap:11px 22px;font-size:16px;line-height:1.45;
+  color:var(--niebla)}
+.fz dt{font-family:Mon,sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.17em;
+  text-transform:uppercase;color:rgba(255,255,255,.42);padding-top:3px;white-space:nowrap}
+ul.b{list-style:none;display:flex;flex-direction:column;gap:14px}
+ul.b li{position:relative;padding-left:26px;font-size:17.5px;line-height:1.5;color:var(--niebla)}
+ul.b li::before{content:"";position:absolute;left:0;top:10px;width:9px;height:9px;
+  background:var(--rojo-luz);border-radius:2px;box-shadow:0 0 16px rgba(240,50,60,.85)}
+ul.b li b{color:#fff;font-weight:600}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
+  border:1px solid var(--hair2);font-family:Mon,sans-serif;font-weight:700;font-size:12px;
+  letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.76);background:rgba(255,255,255,.04)}
+.tag.rojo{border-color:rgba(240,50,60,.5);background:rgba(203,21,29,.17);color:#FFD9DB}
+.tag.ambar{border-color:rgba(255,182,72,.44);background:rgba(255,160,32,.12);color:#FFD9A6}
+.tag i{width:7px;height:7px;border-radius:50%;background:currentColor;font-style:normal}
+
+/* vidrio */
+.vidrio{background:linear-gradient(152deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 60%,rgba(255,255,255,.05));
+  backdrop-filter:blur(26px) saturate(130%);border:1px solid rgba(255,255,255,.16);
+  border-radius:22px;box-shadow:0 34px 80px rgba(0,0,0,.52),0 1px 0 rgba(255,255,255,.09) inset}
+
+/* ---------- mockup: tarjeta de LinkedIn ---------- */
+.li{width:556px;background:#fff;color:#1b1f23;border-radius:12px;overflow:hidden;
+  font-family:Plex,system-ui,sans-serif;
+  box-shadow:0 48px 110px rgba(0,0,0,.62),0 0 0 1px rgba(0,0,0,.14),
+             0 0 76px rgba(203,21,29,.17)}
+.li-h{display:flex;gap:11px;padding:14px 16px 8px}
+.li-av{width:50px;height:50px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;
+  background:radial-gradient(120% 120% at 24% 14%,#E41C26,#8E0C13 62%,#3A0509);overflow:hidden}
+.li-av svg{width:40px;height:auto;display:block}
+.li-id{flex:1;min-width:0;padding-top:1px}
+.li-n{font-size:14.5px;font-weight:600;color:#000;line-height:1.2;display:flex;align-items:center;gap:5px}
+.li-n .ver{width:13px;height:13px;flex:0 0 auto}
+.li-s{font-size:12.5px;color:rgba(0,0,0,.6);line-height:1.35;margin-top:1px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li-t{font-size:12.5px;color:rgba(0,0,0,.6);display:flex;align-items:center;gap:4px;margin-top:1px}
+.li-t svg{width:12px;height:12px}
+.li-dots{color:rgba(0,0,0,.6);font-size:18px;letter-spacing:1px;padding:0 2px;line-height:1}
+.li-c{padding:2px 16px 11px;font-size:14px;line-height:1.45;color:rgba(0,0,0,.9);white-space:pre-line}
+.li-c u{color:rgba(0,0,0,.6);text-decoration:none;font-size:14px}
+.li-c .ht{color:#0a66c2}
+.li-img{display:block;width:100%;background:#0A0203}
+.li-img img{display:block;width:100%;height:auto}
+.li-r{display:flex;align-items:center;gap:6px;padding:9px 16px 8px;font-size:12.5px;
+  color:rgba(0,0,0,.6);border-bottom:1px solid rgba(0,0,0,.09)}
+.li-r .rx{display:flex}
+.li-r .rx span{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;
+  font-size:9px;border:1.4px solid #fff;margin-left:-4px}
+.li-r .rx span:first-child{margin-left:0}
+.li-b{display:flex;padding:4px 7px 6px}
+.li-b div{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 4px;
+  border-radius:5px;font-size:13.5px;font-weight:600;color:rgba(0,0,0,.6)}
+.li-b svg{width:19px;height:19px;flex:0 0 auto}
+.li-b div:first-child{color:rgba(0,0,0,.6)}
+
+/* ---------- mockup: teléfono ---------- */
+.tel{width:372px;flex:0 0 auto;border-radius:48px;padding:11px;position:relative;
+  background:linear-gradient(150deg,#3b3b40,#121214 42%,#2a2a2e);
+  box-shadow:0 54px 120px rgba(0,0,0,.70),0 0 0 1px rgba(255,255,255,.10),
+             0 0 90px rgba(203,21,29,.18)}
+.tel-p{position:absolute;left:50%;top:22px;transform:translateX(-50%);width:92px;height:25px;
+  background:#07070a;border-radius:999px;z-index:5}
+.tel-s{border-radius:38px;overflow:hidden;background:#fff;position:relative;height:742px}
+.tel-bar{height:50px;display:flex;align-items:flex-end;justify-content:space-between;
+  padding:0 26px 7px;font-family:Plex;font-size:13px;font-weight:600;color:#000;background:#fff}
+.tel-bar .sig{display:flex;gap:4px;align-items:center}
+.tel-bar .sig svg{width:16px;height:11px}
+
+/* visor de documento (carrusel) */
+.doc{position:relative;background:#f4f2ee}
+.doc-v{position:relative;width:100%;aspect-ratio:1080/1350;overflow:hidden;background:#0A0203}
+.doc-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
+  transition:opacity .34s ease}
+.doc-v img.on{opacity:1}
+.doc-f{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 12px;background:#fff;border-top:1px solid rgba(0,0,0,.08)}
+.doc-f .tt{font-size:12px;font-weight:600;color:rgba(0,0,0,.85);line-height:1.25}
+.doc-f .pg{font-size:11.5px;color:rgba(0,0,0,.55);white-space:nowrap;font-variant-numeric:tabular-nums}
+.doc-n{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,.92);border:none;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 3px 12px rgba(0,0,0,.3);z-index:3;transition:opacity .2s}
+.doc-n svg{width:15px;height:15px}
+.doc-n.l{left:9px}.doc-n.r{right:9px}
+.doc-n[disabled]{opacity:.3;cursor:default}
+.doc-d{position:absolute;left:0;right:0;bottom:9px;display:flex;justify-content:center;gap:6px;z-index:3}
+.doc-d b{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer;
+  transition:all .22s;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.doc-d b.on{background:#fff;width:20px;border-radius:999px}
+
+/* tira de miniaturas */
+.tira{display:flex;gap:11px}
+.tira figure{flex:1;cursor:pointer;transition:transform .2s}
+.tira figure:hover{transform:translateY(-4px)}
+.tira img{display:block;width:100%;border-radius:7px;border:1px solid var(--hair);
+  box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.tira figure.on img{border-color:var(--rojo-luz);box-shadow:0 14px 34px rgba(203,21,29,.45)}
+.tira figcaption{font-family:Mon,sans-serif;font-weight:700;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--humo);margin-top:9px;text-align:center}
+.tira figure.on figcaption{color:#FFD9DB}
+
+/* objetos 3D */
+.obj3{position:relative}
+.obj3 .bl{position:absolute;inset:-16%;z-index:0;filter:blur(52px) saturate(150%);opacity:.80;
+  mix-blend-mode:screen}
+.obj3 img{position:relative;z-index:1;display:block;width:100%;height:auto}
+
+/* paleta y especímenes */
+.pal{display:flex;gap:0;border-radius:14px;overflow:hidden;border:1px solid var(--hair)}
+.pal div{flex:1;height:92px;display:flex;align-items:flex-end;padding:11px 13px;
+  font-family:Mon,sans-serif;font-weight:700;font-size:12px;letter-spacing:.1em}
+.spec{font-size:13px;color:var(--humo);font-family:Mon,sans-serif;font-weight:700;
+  letter-spacing:.17em;text-transform:uppercase}
+
+/* tabla */
+table.tb{width:100%;border-collapse:collapse;font-size:16.5px}
+table.tb th{font-family:Mon,sans-serif;font-weight:700;font-size:12px;letter-spacing:.17em;
+  text-transform:uppercase;color:rgba(255,255,255,.44);text-align:left;padding:0 18px 13px 0;
+  border-bottom:1px solid var(--hair2)}
+table.tb td{padding:15px 18px 15px 0;border-bottom:1px solid var(--hair);color:var(--niebla);
+  vertical-align:top;line-height:1.42}
+table.tb td b{color:#fff;font-weight:600}
+table.tb tr:last-child td{border-bottom:none}
+
+/* contacto */
+.hoja{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.hoja figure{cursor:pointer;transition:transform .2s}
+.hoja figure:hover{transform:translateY(-5px)}
+.hoja img{display:block;width:100%;border-radius:8px;border:1px solid var(--hair);
+  box-shadow:0 16px 36px rgba(0,0,0,.52)}
+.hoja figcaption{font-size:12.5px;color:var(--humo);margin-top:9px;line-height:1.35}
+.hoja figcaption b{display:block;font-family:Mon,sans-serif;font-weight:700;font-size:11px;
+  letter-spacing:.14em;text-transform:uppercase;color:#FFD9DB;margin-bottom:3px}
+.hoja.compacta figcaption{font-size:12px;margin-top:8px;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+.hoja.compacta figcaption b{display:inline;margin:0}
+.hoja .marco{aspect-ratio:1080/1350;display:grid;place-items:center;border-radius:8px;
+  border:1px solid var(--hair);background:#0D0203;overflow:hidden;
+  box-shadow:0 16px 36px rgba(0,0,0,.52)}
+.hoja .marco img{border:none;box-shadow:none;border-radius:0}
+
+/* ---------- barra de navegación ---------- */
+#nav{position:fixed;left:0;right:0;bottom:0;height:54px;z-index:40;display:flex;align-items:center;
+  gap:18px;padding:0 24px;background:linear-gradient(0deg,rgba(6,1,2,.94),rgba(6,1,2,0));
+  font-size:13px;color:var(--humo);opacity:.26;transition:opacity .26s}
+#nav:hover,#nav.vis{opacity:1}
+#nav button{background:none;border:1px solid var(--hair2);color:#fff;width:30px;height:30px;
+  border-radius:8px;cursor:pointer;display:grid;place-items:center;font-size:14px;line-height:1}
+#nav button:hover{border-color:var(--rojo-luz);background:rgba(203,21,29,.22)}
+#cnt{font-family:Mon,sans-serif;font-weight:700;letter-spacing:.12em;font-size:12px;color:#fff;
+  font-variant-numeric:tabular-nums;cursor:pointer}
+#tit{flex:1;font-family:Mon,sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(255,255,255,.5);overflow:hidden;white-space:nowrap}
+#barra{position:fixed;left:0;bottom:0;height:2px;background:var(--rojo-luz);z-index:41;
+  box-shadow:0 0 12px rgba(240,50,60,.9);transition:width .34s ease}
+.kb{font-family:Mon,sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.1em;
+  border:1px solid var(--hair2);border-radius:5px;padding:3px 6px;color:rgba(255,255,255,.62)}
+
+/* índice */
+#idx{position:fixed;inset:0;z-index:50;background:rgba(6,1,2,.95);backdrop-filter:blur(16px);
+  display:none;padding:70px;overflow:auto}
+#idx.on{display:block}
+#idx ol{list-style:none;max-width:860px;margin:0 auto;counter-reset:i}
+#idx li{counter-increment:i;display:flex;align-items:baseline;gap:22px;padding:17px 0;
+  border-bottom:1px solid var(--hair);cursor:pointer}
+#idx li::before{content:counter(i,decimal-leading-zero);font-family:Mon,sans-serif;font-weight:700;
+  font-size:13px;letter-spacing:.1em;color:var(--humo);width:34px;flex:0 0 auto}
+#idx li span{font-family:Mon,sans-serif;font-weight:700;font-size:26px;letter-spacing:-.01em;color:#fff}
+#idx li em{font-style:normal;font-size:15px;color:var(--humo);margin-left:auto}
+#idx li:hover span{color:var(--rojo-luz)}
+#idx h3{font-family:Mon,sans-serif;font-weight:800;font-size:15px;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--rojo-luz);max-width:860px;margin:0 auto 26px}
+
+/* lupa */
+#lupa{position:fixed;inset:0;z-index:60;background:rgba(4,1,1,.96);display:none;
+  place-items:center;padding:40px;cursor:zoom-out}
+#lupa.on{display:grid}
+#lupa img{max-width:min(94vw,1100px);max-height:92vh;border-radius:10px;
+  box-shadow:0 40px 120px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.14)}
+#lupa p{position:absolute;bottom:28px;left:0;right:0;text-align:center;font-size:13px;color:var(--humo)}
+.zoom{cursor:zoom-in}
+
+/* impresión: una diapositiva por página */
+@media print{
+  @page{size:1600px 900px;margin:0}
+  body{overflow:visible;background:#0A0203}
+  #escenario{position:static;display:block}
+  #pista{transform:none!important;width:1600px;height:auto}
+  .d{position:relative;opacity:1!important;pointer-events:auto;page-break-after:always;
+     break-after:page;inset:auto}
+  #nav,#barra,#idx,#lupa,.doc-n,.doc-d{display:none!important}
+  .doc-v img{opacity:0}.doc-v img.on{opacity:1}
+}
+</style>
+</head>
+<body>
+<div id="escenario"><div id="pista">
+
+<!-- ============ símbolos ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+{{SIMBOLOS}}
+<symbol id="i-globo" viewBox="0 0 16 16"><path fill="currentColor" d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 1.4c.9 0 1.9 1.4 2.3 3.4H5.7C6.1 3.8 7.1 2.4 8 2.4zM4.3 5.8c.3-1.3.9-2.3 1.6-2.9-.9.4-1.7 1.4-2.2 2.9h.6zm-1 1.4h1.2c0 .3-.1.6-.1.9 0 .3 0 .6.1.9H3.3c-.1-.3-.1-.6-.1-.9s0-.6.1-.9zm.1 3.2h.6c.5 1.5 1.3 2.5 2.2 2.9-.7-.6-1.3-1.6-1.6-2.9h-1.2zM8 13.6c-.9 0-1.9-1.4-2.3-3.4h4.6c-.4 2-1.4 3.4-2.3 3.4zm2.6-4.8H5.4c0-.3-.1-.6-.1-.9 0-.3 0-.6.1-.9h5.2c0 .3.1.6.1.9s0 .6-.1.9zm.5 4.1c.7-.6 1.3-1.6 1.6-2.9h-.6c-.5 1.5-1.3 2.5-2.2 2.9h1.2zm1.6-4.1h-1.2c0-.3.1-.6.1-.9 0-.3 0-.6-.1-.9h1.2c.1.3.1.6.1.9s0 .6-.1.9zm-.6-3.2c-.5-1.5-1.3-2.5-2.2-2.9.7.6 1.3 1.6 1.6 2.9h.6z"/></symbol>
+<symbol id="i-pulgar" viewBox="0 0 24 24"><path fill="currentColor" d="M19.46 11l-3.91-3.91a7 7 0 01-1.69-2.74l-.49-1.47A2.76 2.76 0 0010.76 1 2.75 2.75 0 008 3.74v1.12a9.19 9.19 0 00.46 2.85L8.89 9H4.12A2.12 2.12 0 002 11.12a2.16 2.16 0 00.92 1.76A2.11 2.11 0 002 14.62a2.14 2.14 0 001.28 2 2 2 0 00-.28 1 2.12 2.12 0 002 2.12v.14A2.12 2.12 0 007.12 22h7.49a8.08 8.08 0 003.58-.84l.31-.16H21V11zM19 19h-1l-.73.37a6.14 6.14 0 01-2.69.63H7.72a.73.73 0 01-.72-.73v-.17a.73.73 0 01.72-.73h.78a.5.5 0 00.5-.5.5.5 0 00-.5-.5H5.12a.73.73 0 01-.72-.73.73.73 0 01.72-.73h2.38a.5.5 0 00.5-.5.5.5 0 00-.5-.5H4.12a.73.73 0 010-1.46H7.5a.5.5 0 000-1H4.12a.73.73 0 010-1.45H10.3L9.65 7.3A7.14 7.14 0 019.3 5V3.74a.76.76 0 011.46-.2l.49 1.47a9 9 0 002.18 3.51L17 12.41V19z"/></symbol>
+<symbol id="i-coment" viewBox="0 0 24 24"><path fill="currentColor" d="M7 9h10v1H7zm0 4h7v-1H7zm16-2a6.78 6.78 0 01-2.84 5.61L12 22v-4H8A7 7 0 018 4h8a7 7 0 017 7zm-2 0a5 5 0 00-5-5H8a5 5 0 000 10h6v2.28L19 15a4.79 4.79 0 002-4z"/></symbol>
+<symbol id="i-rep" viewBox="0 0 24 24"><path fill="currentColor" d="M14 3l4 4-4 4V8h-3a4 4 0 00-4 4v1H5v-1a6 6 0 016-6h3V3zm-4 18l-4-4 4-4v3h3a4 4 0 004-4v-1h2v1a6 6 0 01-6 6h-3v3z"/></symbol>
+<symbol id="i-env" viewBox="0 0 24 24"><path fill="currentColor" d="M21 3L0 10l7.66 4.26L16 8l-6.26 8.34L14 24l7-21z"/></symbol>
+<symbol id="i-izq" viewBox="0 0 16 16"><path fill="none" stroke="rgba(0,0,0,.76)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 2L4 8l6 6"/></symbol>
+<symbol id="i-der" viewBox="0 0 16 16"><path fill="none" stroke="rgba(0,0,0,.76)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 2l6 6-6 6"/></symbol>
+<symbol id="i-sig" viewBox="0 0 17 12"><path fill="#000" d="M1 8h2v4H1zm4-2h2v6H5zm4-2h2v8H9zm4-2h2v10h-2z"/></symbol>
+<symbol id="i-bat" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="rgba(0,0,0,.4)"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#000"/><path d="M24 4.2v3.6c.9-.3 1.2-.9 1.2-1.8S24.9 4.5 24 4.2z" fill="rgba(0,0,0,.4)"/></symbol>
+<symbol id="i-doc" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1h7l3 3v11H3V1zm6 1v3h3L9 2zM5 8h6v1H5V8zm0 3h6v1H5v-1z"/></symbol>
+</svg>
+
+<!-- ============ 01 · portada ============ -->
+<section class="d" data-t="Portada" data-s="SkillTech · enero 2027">
+  <div class="foco" style="--fx:84%;--fy:12%"></div>
+  <div class="obj3" style="position:absolute;right:-110px;top:70px;width:720px;z-index:2">
+    <div class="bl"><img data-img="cristal" alt=""></div>
+    <img data-img="cristal" alt="Gema facetada modelada en vidrio">
+  </div>
+  <div class="vineta"></div><div class="grano"></div>
+  <div class="cuerpo">
+    <div style="display:flex;align-items:center;gap:18px">
+      <span class="ceja"><i>·</i> Dirección de arte</span>
+      <span class="hr" style="flex:1;max-width:220px"></span>
+    </div>
+    <div style="flex:1"></div>
+    <h1 class="t luz" style="font-size:118px">Enero 2027<br>Semana 1</h1>
+    <div class="regla" style="margin:44px 0 34px;max-width:620px"></div>
+    <p class="c" style="font-size:22px;max-width:36ch">Cuatro publicaciones y un artículo,
+      dentro de un sistema visual nuevo: escena oscura, objetos de vidrio con volumen real
+      y el rojo de la marca como luz, no como fondo.</p>
+    <div style="display:flex;gap:12px;margin-top:34px">
+      <span class="tag rojo"><i></i>8 artes</span>
+      <span class="tag">1 carrusel de 5</span>
+      <span class="tag">1 portada de artículo</span>
+    </div>
+    <div style="flex:1"></div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:40px">
+      <p class="pie">Propuesta para revisión · 10 de diciembre de 2026<br>
+        Versión A · fondo oscuro · precisión técnica</p>
+      <svg style="width:214px;height:58px" aria-label="SkillTech"><use href="#lg"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 · el cambio ============ -->
+<section class="d" data-t="El cambio" data-s="De superficie plana a escena iluminada">
+  <div class="foco" style="--fx:16%;--fy:88%;background:radial-gradient(84% 70% at 16% 88%,rgba(240,50,60,.34),rgba(10,2,3,0) 72%)"></div>
+  <div class="vineta"></div><div class="grano"></div>
+  <div class="cuerpo" style="flex-direction:row;gap:56px;align-items:stretch">
+    <div style="width:430px;display:flex;flex-direction:column">
+      <span class="ceja"><i>01</i> &nbsp;El cambio</span>
+      <h2 class="t luz" style="margin-top:26px">De superficie<br>plana a escena<br>iluminada.</h2>
+      <div class="regla" style="margin:30px 0 26px"></div>
+      <ul class="b">
+        <li><b>El rojo pasó de fondo a luz.</b> Un foco que entra por una esquina y cae hasta
+          negro, en vez de un plano de color parejo.</li>
+        <li><b>Hay un objeto con volumen.</b> Vidrio refractado, no una silueta ni un degradado.</li>
+        <li><b>Hay atmósfera.</b> Viñeta, grano de película y sombra de contacto: la pieza
+          deja de ser un cartel y se vuelve una fotografía.</li>
+      </ul>
+      <div style="flex:1"></div>
+      <p class="pie">Es la única decisión que se aparta del manual, que pide el rojo
+        <b>#CB151D</b> plano. Todo lo demás se conserva: margen de 80&nbsp;px, mínimo de
+        28&nbsp;px, logo sin slogan, numeración de láminas.</p>
+    </div>
+    <div style="flex:1;display:flex;gap:40px;align-items:flex-start;justify-content:flex-end">
+      <figure style="width:452px">
+        <div style="width:452px;height:565px;overflow:hidden;border-radius:10px;
+          border:1px solid var(--hair);box-shadow:0 26px 60px rgba(0,0,0,.5);position:relative">
+          <div style="position:absolute;inset:0;width:1080px;height:1350px;transform:scale(.4185);
+            transform-origin:top left;background:#CB151D;padding:80px;display:flex;
+            flex-direction:column;color:#fff">
+            <div style="font-family:Mon;font-weight:700;font-size:26px;letter-spacing:.22em;
+              text-transform:uppercase;opacity:.85">SkillTech · Desde 2011</div>
+            <div style="flex:1"></div>
+            <div style="font-family:Mon;font-weight:800;font-size:134px;line-height:.94;
+              letter-spacing:-.03em">Tecnología<br>que forma<br>habilidades.</div>
+            <div style="height:2px;background:rgba(255,255,255,.5);margin:66px 0 40px"></div>
+            <div style="display:flex;align-items:flex-end;justify-content:space-between">
+              <div style="font-size:30px;line-height:1.4;opacity:.9">ISO 9001:2015<br>12 categorías de solución</div>
+              <svg style="width:213px;height:58px"><use href="#lg"/></svg>
+            </div>
+          </div>
+        </div>
+        <figcaption style="margin-top:14px">
+          <span class="tag" style="opacity:.8">Antes · esquema</span>
+          <p class="pie" style="margin-top:11px">Rojo plano. El texto flota sobre color;
+            no hay profundidad ni foco.</p>
+        </figcaption>
+      </figure>
+      <figure style="width:452px">
+        <img class="zoom" data-img="01-presentacion" alt="Arte final de la presentación"
+          style="display:block;width:452px;border-radius:10px;border:1px solid var(--hair2);
+          box-shadow:0 34px 76px rgba(0,0,0,.6),0 0 60px rgba(203,21,29,.18)">
+        <figcaption style="margin-top:14px">
+          <span class="tag rojo"><i></i>Ahora · arte final</span>
+          <p class="pie" style="margin-top:11px">La misma retícula y el mismo texto, dentro
+            de una escena con luz, objeto y aire.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 · el logo ============ -->
+<section class="d" data-t="El logo" data-s="Sin slogan y reequilibrado">
+  <div class="foco" style="--fx:88%;--fy:78%;background:radial-gradient(70% 62% at 88% 78%,rgba(240,50,60,.30),rgba(10,2,3,0) 70%)"></div>
+  <div class="vineta"></div><div class="grano"></div>
+  <div class="cuerpo" style="flex-direction:row;gap:60px">
+    <div style="width:420px;display:flex;flex-direction:column">
+      <span class="ceja"><i>02</i> &nbsp;El logo</span>
+      <h2 class="t luz" style="margin-top:26px;font-size:45px">Sin slogan,<br>y reequilibrado.</h2>
+      <div class="regla" style="margin:30px 0 26px"></div>
+      <p class="c" style="font-size:18px">El slogan se quitó por separación de subtrazos, no
+        recortando: se identificaron los <b>34 trazos</b> que lo componen y se eliminaron sin
+        tocar el símbolo, el logotipo ni el ®.</p>
+      <p class="c" style="font-size:18px;margin-top:18px">Al quitarlo, el logotipo quedaba alto
+        respecto al símbolo. Se volvió a centrar ópticamente, así que el conjunto no se ve
+        como un logo al que le falta algo.</p>
+      <div style="flex:1"></div>
+      <dl class="fz" style="font-size:15px">
+        <dt>Entregado</dt><dd>SVG vectorial + PNG a 1200 y 2400&nbsp;px, en blanco y a color</dd>
+        <dt>Pendiente</dt><dd>Versión para fondo claro: en el logo a color, «Skill» es blanco
+          y desaparece sobre fondo claro. Las piezas de <b>Versión B</b> la van a necesitar.</dd>
+      </dl>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:22px;justify-content:center">
+      <div style="display:flex;gap:22px">
+        <div class="vidrio" style="flex:1;padding:40px 44px">
+          <span class="tag" style="opacity:.75">Antes</span>
+          <div style="height:118px;display:grid;place-items:center;margin-top:24px">
+            <svg style="width:100%;max-width:400px;height:auto;aspect-ratio:643/175"><use href="#lgo"/></svg>
+          </div>
+        </div>
+        <div class="vidrio" style="flex:1;padding:40px 44px;border-color:rgba(240,50,60,.34)">
+          <span class="tag rojo"><i></i>Ahora</span>
+          <div style="height:118px;display:grid;place-items:center;margin-top:24px">
+            <svg style="width:100%;max-width:400px;height:auto;aspect-ratio:643/175"><use href="#lg"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="vidrio" style="padding:40px 44px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:30px">
+          <div>
+            <span class="tag">Versión a color</span>
+            <p class="pie" style="margin-top:14px;max-width:26ch">Para fondo oscuro.
+              Mismo reequilibrio, mismo ®.</p>
+          </div>
+          <svg style="width:368px;height:auto;aspect-ratio:599/163"><use href="#lgc"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 · los objetos ============ -->
+<section class="d" data-t="Los objetos" data-s="Vidrio modelado, no ilustrado">
+  <div class="foco" style="--fx:50%;--fy:0%;background:radial-gradient(110% 74% at 50% 0%,rgba(240,50,60,.30),rgba(10,2,3,0) 74%)"></div>
+  <div class="vineta"></div><div class="grano"></div>
+  <div class="cuerpo">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:50px">
+      <div>
+        <span class="ceja"><i>03</i> &nbsp;Los objetos</span>
+        <h2 class="t luz" style="margin-top:22px;font-size:48px">Vidrio modelado,<br>no ilustrado.</h2>
+      </div>
+      <p class="c" style="max-width:52ch;font-size:17px">Los cuatro objetos se calcularon con un
+        trazador de rayos escrito para este proyecto: refracción con tres índices distintos
+        —de ahí el color en los cantos—, reflexión interna, absorción y un entorno de estudio
+        para que haya algo que reflejar. No son degradados simulando vidrio.</p>
+    </div>
+    <div class="regla" style="margin:30px 0 34px"></div>
+    <div style="flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:30px">
+      <div style="display:flex;flex-direction:column">
+        <div class="obj3" style="height:296px;display:grid;place-items:center">
+          <div class="bl" style="inset:-6%"><img data-img="cristal" alt=""></div>
+          <img data-img="cristal" alt="Gema facetada" style="max-height:296px;width:auto">
+        </div>
+        <h3 class="t" style="margin-top:22px">Gema facetada</h3>
+        <p class="pie" style="margin-top:11px">Tallado real: mesa, corona, cintura y pabellón,
+          con facetas a 8 y 16 caras. Es <b>la trama facetada de la marca llevada a volumen</b>.</p>
+        <div style="flex:1"></div>
+        <span class="tag" style="margin-top:16px;align-self:flex-start">Presentación · lámina 5</span>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <div class="obj3" style="height:296px;display:grid;place-items:center">
+          <div class="bl" style="inset:-6%"><img data-img="engrane" alt=""></div>
+          <img data-img="engrane" alt="Engrane de vidrio" style="max-height:296px;width:auto">
+        </div>
+        <h3 class="t" style="margin-top:22px">Engrane</h3>
+        <p class="pie" style="margin-top:11px">Dentado y barreno interior. Lee como mecanismo
+          sin volverse icono de «industria genérica».</p>
+        <div style="flex:1"></div>
+        <span class="tag" style="margin-top:16px;align-self:flex-start">Carrusel · portada</span>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <div class="obj3" style="height:296px;display:grid;place-items:center">
+          <div class="bl" style="inset:-6%"><img data-img="equis" alt=""></div>
+          <img data-img="equis" alt="X de LabXperience en vidrio" style="max-height:296px;width:auto">
+        </div>
+        <h3 class="t" style="margin-top:22px">X de LabXperience</h3>
+        <p class="pie" style="margin-top:11px">Construida aquí, porque no existía como archivo.
+          <b>Falta validarla</b> contra el original de marca.</p>
+        <div style="flex:1"></div>
+        <span class="tag ambar" style="margin-top:16px;align-self:flex-start"><i></i>Por validar</span>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <div class="obj3" style="height:296px;display:grid;place-items:center">
+          <div class="bl" style="inset:-6%"><img data-img="flotantes" alt=""></div>
+          <img data-img="flotantes" alt="Cápsulas y esferas de vidrio" style="max-height:296px;width:auto;-webkit-mask-image:radial-gradient(closest-side,#000 58%,transparent 99%);mask-image:radial-gradient(closest-side,#000 58%,transparent 99%)">
+        </div>
+        <h3 class="t" style="margin-top:22px">Cápsulas y esferas</h3>
+        <p class="pie" style="margin-top:11px">Van desenfocadas al fondo. Su trabajo es dar
+          profundidad de campo, no protagonismo.</p>
+        <div style="flex:1"></div>
+        <span class="tag" style="margin-top:16px;align-self:flex-start">Caso UAEH · lámina 2</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 · post 1 ============ -->
+<section class="d" data-t="Post 1 · 11 ene" data-s="Presentación">
+  <div class="foco" style="--fx:92%;--fy:14%"></div>
+  <div class="vineta"></div><div class="grano"></div>
+  <div class="cuerpo" style="flex-direction:row;gap:76px;justify-content:center">
+    <div style="flex:0 0 435px;display:flex;align-items:center">
+      <div class="li" style="zoom:.78">
+        <div class="li-h">
+          <div class="li-av"><svg viewBox="0 0 643.232 175.433" style="width:40px"><use href="#lg"/></svg></div>
+          <div class="li-id">
+            <div class="li-n">SkillTech</div>
+            <div class="li-s">Equipamiento para laboratorios universitarios</div>
+            <div class="li-t">Publicado • 1 h <svg><use href="#i-globo"/></svg></div>
+          </div>
+          <div class="li-dots">···</div>
+        </div>
+        <div class="li-c">Un laboratorio no se mide por lo que tiene adentro.
+Se mide por lo que un estudiante sabe hacer cuando sale de él.
+
+Desde 2011 equipamos laboratorios para universidades en México. En ese tiempo vimos la misma diferencia una y otra vez… <u>ver más</u></div>
+        <div class="li-img"><img class="zoom" data-img="01-presentacion" alt="Arte de presentación"></div>
+        <div class="li-b">
+          <div><svg><use href="#i-pulgar"/></svg>Recomendar</div>
+          <div><svg><use href="#i-coment"/></svg>Comentar</div>
+          <div><svg><use href="#i-rep"/></svg>Compartir</div>
+          <div><svg><use href="#i-env"/></svg>Enviar</div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:0 1 780px;display:flex;flex-direction:column">
+      <span class="ceja"><i>Post 1</i> &nbsp;Lunes 11 de enero</span>
+      <h2 class="t luz" style="margin-top:22px">Presentación.</h2>
+      <div class="regla" style="margin:26px 0 24px"></div>
+      <dl class="fz">
+        <dt>Formato</dt><dd>1080 × 1350 px · LinkedIn y Facebook</dd>
+        <dt>Versión</dt><dd>A — fondo oscuro, precisión técnica, público académico</dd>
+        <dt>Archivo</dt><dd>01-presentacion.png</dd>
+        <dt>Texto</dt><dd>Listo. Versión corta aparte para Facebook</dd>
+      </dl>
+      <div class="hr" style="margin:28px 0 24px"></div>
+      <h3 class="t" style="font-size:17px;letter-spacing:.17em;text-transform:uppercase;
+        color:rgba(255,255,255,.45);font-size:12.5px">Decisiones de arte</h3>
+      <ul class="b" style="margin-top:18px">
+        <li><b>La frase ocupa la pieza.</b> Es la apertura del año: el claim manda y los datos
+          duros bajan al pie, en una sola línea.</li>
+        <li><b>La gema entra por la derecha y se sale del cuadro.</b> Sugiere que hay más;
+          evita el objeto centrado tipo catálogo.</li>
+        <li><b>El sello «Desde 2011» arriba a la izquierda</b> da antigüedad sin dedicarle
+          una lámina entera.</li>
+      </ul>
+      <div style="flex:1"></div>
+      <p class="pie">La caída de luz del titular está recortada sobre el texto, no es un
+        degradado encima: el blanco se apaga de arriba hacia abajo igual que la escena.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 · post 2 ============ -->
+<section class="d" data-t="Post 2 · 13 ene" data-s="Caso UAEH">
+  <div class="foco" style="--fx:10%;--fy:16%;background:radial-gradient(84% 70% at 10% 16%,rgba(240,50,60,.32),rgba(10,2,3,0) 72%)"></div>
+  <div class="vineta"></div><div class="grano"></div>
+  <div class="cuerpo" style="flex-direction:row;gap:76px;justify-content:center">
+    <div style="flex:0 1 780px;display:flex;flex-direction:column">
+      <span class="ceja"><i>Post 2</i> &nbsp;Miércoles 13 de enero</span>
+      <h2 class="t luz" style="margin-top:22px">Caso UAEH.</h2>
+      <div class="regla" style="margin:26px 0 24px"></div>
+      <dl class="fz">
+        <dt>Formato</dt><dd>1080 × 1350 px · LinkedIn y Facebook</dd>
+        <dt>Versión</dt><dd>A — testimonio sobre tarjeta de vidrio esmerilado</dd>
+        <dt>Archivo</dt><dd>02-caso-uaeh.png</dd>
+      </dl>
+      <div class="vidrio" style="margin-top:26px;padding:24px 26px;border-color:rgba(255,182,72,.34);
+        background:linear-gradient(152deg,rgba(255,170,40,.10),rgba(255,255,255,.02))">
+        <span class="tag ambar"><i></i>No publicar todavía</span>
+        <p class="c" style="font-size:16.5px;margin-top:14px">Falta la <b>cita aprobada por la
+          persona que la dice</b>, su <b>nombre y cargo reales</b>, y la <b>foto del laboratorio</b>.
+          El marco negro de la pieza es un lugar reservado, no el arte final.</p>
+      </div>
+      <div class="hr" style="margin:26px 0 22px"></div>
+      <ul class="b">
+        <li><b>El nombre de la universidad va en tipografía, no en escudo.</b> La guía prohíbe
+          logos de instituciones sin autorización por escrito.</li>
+        <li><b>La cita cabe en dos líneas.</b> Si crece, se acorta el texto antes de bajar el
+          tamaño: el mínimo de 28&nbsp;px no se negocia.</li>
+        <li><b>Nada de stock.</b> La única foto admisible es de un laboratorio entregado en
+          México; si no llega, la pieza no se publica.</li>
+      </ul>
+      <div style="flex:1"></div>
+      <p class="pie">El layout está armado para que la foto entre sin mover una sola línea
+        de texto.</p>
+    </div>
+    <div style="flex:0 0 435px;display:flex;align-items:center">
+      <div class="li" style="zoom:.78">
+        <div class="li-h">
+          <div class="li-av"><svg viewBox="0 0 643.232 175.433" style="width:40px"><use href="#lg"/></svg></div>
+          <div class="li-id">
+            <div class="li-n">SkillTech</div>
+            <div class="li-s">Equipamiento para laboratorios universitarios</div>
+            <div class="li-t">Publicado • 3 h <svg><use href="#i-globo"/></svg></div>
+          </div>
+          <div class="li-dots">···</div>
+        </div>
+        <div class="li-c">«[Cita aprobada]»
+— [Nombre], [cargo], Universidad Autónoma del Estado de Hidalgo
+
+Lo que más nos dicen después de una entrega no tiene que ver con el equipo. Tiene que ver con el cambio en la clase… <u>ver más</u></div>
+        <div class="li-img"><img class="zoom" data-img="02-caso-uaeh" alt="Arte del caso UAEH"></div>
+        <div class="li-b">
+          <div><svg><use href="#i-pulgar"/></svg>Recomendar</div>
+          <div><svg><use href="#i-coment"/></svg>Comentar</div>
+          <div><svg><use href="#i-rep"/></svg>Compartir</div>
+          <div><svg><use href="#i-env"/></svg>Enviar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 · carrusel ============ -->
+<section class="d" data-t="Post 3 · 14 ene" data-s="Día Mundial de la Lógica · carrusel de 5">
+  <div class="foco" style="--fx:86%;--fy:86%;background:radial-gradient(80% 66% at 86% 86%,rgba(240,50,60,.30),rgba(10,2,3,0) 72%)"></div>
+  <div class="vineta"></div><div class="grano"></div>
+  <div class="cuerpo" style="flex-direction:row;gap:56px">
+    <div class="tel" style="align-self:center;zoom:.94">
+      <div class="tel-p"></div>
+      <div class="tel-s" style="height:742px">
+        <div class="tel-bar"><span>9:41</span>
+          <span class="sig"><svg><use href="#i-sig"/></svg>
+            <svg viewBox="0 0 26 12" style="width:23px;height:11px"><use href="#i-bat"/></svg></span></div>
+        <div style="display:flex;gap:9px;padding:10px 13px 6px">
+          <div class="li-av" style="width:42px;height:42px;border-radius:8px">
+            <svg viewBox="0 0 643.232 175.433" style="width:33px"><use href="#lg"/></svg></div>
+          <div class="li-id">
+            <div class="li-n" style="font-size:13.5px">SkillTech</div>
+            <div class="li-s" style="font-size:11.5px">Equipamiento para laboratorios universitarios</div>
+            <div class="li-t" style="font-size:11.5px">2 h <svg><use href="#i-globo"/></svg></div>
+          </div>
+          <div class="li-dots" style="font-size:16px">···</div>
+        </div>
+        <div class="li-c" style="padding:0 13px 9px;font-size:12.5px;line-height:1.42">Hoy es el Día Mundial de la Lógica.
+
+En un salón, la lógica es una tabla de verdad: si A y B, entonces C… <u style="font-size:12.5px">ver más</u></div>
+        <div class="doc" id="doc">
+          <div class="doc-v">
+            <img class="on" data-img="03-logica-1" alt="Lámina 1">
+            <img data-img="03-logica-2" alt="Lámina 2">
+            <img data-img="03-logica-3" alt="Lámina 3">
+            <img data-img="03-logica-4" alt="Lámina 4">
+            <img data-img="03-logica-5" alt="Lámina 5">
+            <button class="doc-n l" data-paso="-1" aria-label="Anterior"><svg><use href="#i-izq"/></svg></button>
+            <button class="doc-n r" data-paso="1" aria-label="Siguiente"><svg><use href="#i-der"/></svg></button>
+            <div class="doc-d"><b class="on"></b><b></b><b></b><b></b><b></b></div>
+          </div>
+          <div class="doc-f">
+            <span class="tt"><svg style="width:12px;height:12px;vertical-align:-2px;color:rgba(0,0,0,.5)"><use href="#i-doc"/></svg>
+              Del razonamiento al control</span>
+            <span class="pg"><em id="pg" style="font-style:normal">1</em> / 5</span>
+          </div>
+          <div class="li-b" style="padding:3px 5px 5px;background:#fff">
+            <div style="font-size:11.5px;gap:5px"><svg style="width:16px;height:16px"><use href="#i-pulgar"/></svg>Recomendar</div>
+            <div style="font-size:11.5px;gap:5px"><svg style="width:16px;height:16px"><use href="#i-coment"/></svg>Comentar</div>
+            <div style="font-size:11.5px;gap:5px"><svg style="width:16px;height:16px"><use href="#i-rep"/></svg>Compartir</div>
+            <div style="font-size:11.5px;gap:5px"><svg style="width:16px;height:16px"><use href="#i-env"/></svg>Enviar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column">
+      <span class="ceja"><i>Post 3</i> &nbsp;Jueves 14 de enero</span>
+      <h2 class="t luz" style="margin-top:20px;font-size:48px">Día Mundial de la Lógica.</h2>
+      <div class="regla" style="margin:24px 0 22px"></div>
+      <div style="display:flex;gap:48px">
+        <dl class="fz" style="flex:1;font-size:15.5px">
+          <dt>Formato</dt><dd>PDF de 5 páginas, 1080 × 1350 · publicación de documento en LinkedIn</dd>
+          <dt>Facebook</dt><dd>Las 5 láminas como PNG, en una sola publicación</dd>
+          <dt>Archivo</dt><dd>03-dia-mundial-de-la-logica-carrusel.pdf</dd>
+        </dl>
+        <ul class="b" style="flex:1;gap:11px">
+          <li style="font-size:16px"><b>La portada funciona sola.</b> Si alguien no desliza,
+            la lámina 1 ya dice algo completo.</li>
+          <li style="font-size:16px"><b>Cada lámina está numerada</b> y la última pide una
+            acción concreta, no un «síguenos».</li>
+          <li style="font-size:16px"><b>El diagrama escalera es correcto</b>, con la bobina
+            dibujada como bobina: lo va a leer gente que lo sabe.</li>
+        </ul>
+      </div>
+      <div class="hr" style="margin:26px 0 20px"></div>
+      <div class="tira" id="tira">
+        <figure class="on" data-i="0"><img data-img="03-logica-1" alt="Lámina 1"><figcaption>1 · Portada</figcaption></figure>
+        <figure data-i="1"><img data-img="03-logica-2" alt="Lámina 2"><figcaption>2 · El salón</figcaption></figure>
+        <figure data-i="2"><img data-img="03-logica-3" alt="Lámina 3"><figcaption>3 · El equipo</figcaption></figure>
+        <figure data-i="3"><img data-img="03-logica-4" alt="Lámina 4"><figcaption>4 · La práctica</figcaption></figure>
+        <figure data-i="4"><img data-img="03-logica-5" alt="Lámina 5"><figcaption>5 · Cierre</figcaption></figure>
+      </div>
+      <div style="flex:1"></div>
+      <p class="pie" style="margin-top:18px">El carrusel avanza solo mientras esta diapositiva
+        está en pantalla. Toca una miniatura o las flechas del teléfono para llevarlo a mano.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 · artículo ============ -->
+<section class="d" data-t="Pieza A1 · 15 ene" data-s="Artículo LabXperience">
+  <div class="foco" style="--fx:14%;--fy:84%;background:radial-gradient(84% 70% at 14% 84%,rgba(240,50,60,.28),rgba(10,2,3,0) 72%)"></div>
+  <div class="vineta"></div><div class="grano"></div>
+  <div class="cuerpo" style="flex-direction:row;gap:72px;justify-content:center">
+    <div style="flex:0 0 556px;display:flex;align-items:center">
+      <div class="li">
+        <div class="li-h">
+          <div class="li-av"><svg viewBox="0 0 643.232 175.433" style="width:40px"><use href="#lg"/></svg></div>
+          <div class="li-id">
+            <div class="li-n">SkillTech</div>
+            <div class="li-s">Equipamiento para laboratorios universitarios</div>
+            <div class="li-t">Publicado • 5 h <svg><use href="#i-globo"/></svg></div>
+          </div>
+          <div class="li-dots">···</div>
+        </div>
+        <div class="li-c">La mayoría de los laboratorios que llegan a subutilizarse no se equivocaron comprando. Se equivocaron en el orden: eligieron el equipo antes de definir qué habilidad querían formar. <u>ver más</u></div>
+        <div class="li-img" style="border-top:1px solid rgba(0,0,0,.09)">
+          <img class="zoom" data-img="A1-articulo-labxperience" alt="Portada del artículo"></div>
+        <div style="padding:11px 16px 13px;background:#f3f2ef;border-bottom:1px solid rgba(0,0,0,.09)">
+          <div style="font-size:15px;font-weight:600;color:#000;line-height:1.3">Cómo planear un
+            laboratorio universitario: las 5 etapas de LabXperience</div>
+          <div style="font-size:12.5px;color:rgba(0,0,0,.6);margin-top:4px">SkillTech en LinkedIn
+            · 4 min de lectura</div>
+        </div>
+        <div class="li-b">
+          <div><svg><use href="#i-pulgar"/></svg>Recomendar</div>
+          <div><svg><use href="#i-coment"/></svg>Comentar</div>
+          <div><svg><use href="#i-rep"/></svg>Compartir</div>
+          <div><svg><use href="#i-env"/></svg>Enviar</div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:0 1 740px;display:flex;flex-direction:column">
+      <span class="ceja"><i>Pieza A1</i> &nbsp;Viernes 15 de enero</span>
+      <h2 class="t luz" style="margin-top:20px;font-size:48px">Artículo:<br>las 5 etapas<br>de LabXperience.</h2>
+      <div class="regla" style="margin:24px 0 22px"></div>
+      <dl class="fz" style="font-size:15.5px">
+        <dt>Portada</dt><dd>1200 × 644 px, negra · Versión A, como pide la guía para portadas
+          de artículo</dd>
+        <dt>Cuerpo</dt><dd>743 palabras, escritas y listas para cargar</dd>
+        <dt>Estructura</dt><dd>Diagnóstico · Diseño · Instalación · Capacitación · Postventa.
+          Cada etapa cierra con «lo que se decide aquí»</dd>
+        <dt>Cierre</dt><dd>5 preguntas que conviene responder antes de pedir una cotización</dd>
+      </dl>
+      <div class="hr" style="margin:24px 0 20px"></div>
+      <ul class="b">
+        <li><b>La X de LabXperience es el objeto.</b> Entra por la esquina superior derecha y
+          se va a negro hacia la izquierda, para que el título respire.</li>
+        <li><b>El artículo no vende equipo, vende orden.</b> Es la pieza que sostiene la
+          conversación con quien aún no tiene presupuesto aprobado.</li>
+      </ul>
+      <div style="flex:1"></div>
+      <span class="tag ambar" style="align-self:flex-start"><i></i>La X está por validar contra
+        el archivo oficial de marca</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 · la semana ============ -->
+<section class="d" data-t="La semana" data-s="Las 8 artes y su calendario">
+  <div class="foco" style="--fx:50%;--fy:106%;background:radial-gradient(96% 70% at 50% 106%,rgba(240,50,60,.26),rgba(10,2,3,0) 72%)"></div>
+  <div class="vineta"></div><div class="grano"></div>
+  <div class="cuerpo">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:50px">
+      <div>
+        <span class="ceja"><i>04</i> &nbsp;La semana completa</span>
+        <h2 class="t luz" style="margin-top:18px;font-size:44px">Ocho artes, cuatro publicaciones.</h2>
+      </div>
+      <p class="pie" style="max-width:40ch">Toca cualquier arte para verla grande. Todas salen
+        del mismo sistema, así que la semana se lee como una sola serie en el perfil.</p>
+    </div>
+    <div class="regla" style="margin:22px 0 26px"></div>
+    <div style="flex:1;display:flex;gap:52px">
+      <div class="hoja compacta" style="grid-template-columns:repeat(4,205px);gap:16px 14px;
+        align-content:start">
+      <figure><img data-img="01-presentacion" alt="Presentación"><figcaption><b>11 ene</b> · Presentación</figcaption></figure>
+      <figure><img data-img="02-caso-uaeh" alt="Caso UAEH"><figcaption><b>13 ene</b> · Caso UAEH</figcaption></figure>
+      <figure><img data-img="03-logica-1" alt="1 · Portada"><figcaption><b>14 ene</b> · 1 · Portada</figcaption></figure>
+      <figure><img data-img="03-logica-2" alt="2 · El salón"><figcaption><b>14 ene</b> · 2 · El salón</figcaption></figure>
+      <figure><img data-img="03-logica-3" alt="3 · El equipo"><figcaption><b>14 ene</b> · 3 · El equipo</figcaption></figure>
+      <figure><img data-img="03-logica-4" alt="4 · La práctica"><figcaption><b>14 ene</b> · 4 · La práctica</figcaption></figure>
+      <figure><img data-img="03-logica-5" alt="5 · Cierre"><figcaption><b>14 ene</b> · 5 · Cierre</figcaption></figure>
+      <figure><div class="marco"><img data-img="A1-articulo-labxperience" alt="Artículo"></div><figcaption><b>15 ene</b> · Artículo</figcaption></figure>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;border-left:1px solid var(--hair);
+        padding-left:42px">
+      <div style="padding:0 0 20px">
+        <span class="tag rojo"><i></i>Lun 11</span>
+        <h3 class="t" style="margin-top:12px;font-size:20px">Presentación</h3>
+        <p class="pie" style="margin-top:8px">Abre el año con el claim. Una sola imagen.</p>
+      </div>
+      <div class="hr"></div>
+      <div style="padding:20px 0">
+        <span class="tag ambar"><i></i>Mié 13</span>
+        <h3 class="t" style="margin-top:12px;font-size:20px">Caso UAEH</h3>
+        <p class="pie" style="margin-top:8px">Prueba social. Bloqueada hasta tener cita y foto.</p>
+      </div>
+      <div class="hr"></div>
+      <div style="padding:20px 0">
+        <span class="tag rojo"><i></i>Jue 14</span>
+        <h3 class="t" style="margin-top:12px;font-size:20px">Día de la Lógica</h3>
+        <p class="pie" style="margin-top:8px">Carrusel de 5. La pieza de alcance de la semana.</p>
+      </div>
+      <div class="hr"></div>
+      <div style="padding:20px 0 0">
+        <span class="tag rojo"><i></i>Vie 15</span>
+        <h3 class="t" style="margin-top:12px;font-size:20px">Artículo</h3>
+        <p class="pie" style="margin-top:8px">743 palabras. La pieza que queda y se reparte.</p>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 · pendientes ============ -->
+<section class="d" data-t="Lo que falta" data-s="Qué falta y de quién depende">
+  <div class="foco" style="--fx:94%;--fy:50%;background:radial-gradient(60% 80% at 94% 50%,rgba(255,170,40,.18),rgba(240,50,60,.16) 40%,rgba(10,2,3,0) 74%)"></div>
+  <div class="vineta"></div><div class="grano"></div>
+  <div class="cuerpo">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:60px">
+      <div>
+        <span class="ceja"><i>05</i> &nbsp;Antes de publicar</span>
+        <h2 class="t luz" style="margin-top:20px;font-size:46px">Lo que falta, y de quién depende.</h2>
+      </div>
+      <p class="pie" style="max-width:42ch">Seis puntos. Ninguno depende del diseño: los artes
+        están armados para recibirlos sin rehacer nada.</p>
+    </div>
+    <div class="regla" style="margin:26px 0 30px"></div>
+    <table class="tb">
+      <tr><th style="width:215px">Pieza</th><th>Qué falta</th><th style="width:230px">De quién depende</th><th style="width:150px">Riesgo</th></tr>
+      <tr><td><b>Post 2 · UAEH</b></td><td>Cita aprobada por la persona que la dice</td>
+        <td>Cuenta / UAEH</td><td><span class="tag ambar" style="font-size:10.5px"><i></i>Bloquea</span></td></tr>
+      <tr><td><b>Post 2 · UAEH</b></td><td>Foto del laboratorio entregado, o un cuadro del video del caso</td>
+        <td>SkillTech</td><td><span class="tag ambar" style="font-size:10.5px"><i></i>Bloquea</span></td></tr>
+      <tr><td><b>Post 2 · UAEH</b></td><td>Nombre y cargo reales de quien da el testimonio</td>
+        <td>Cuenta / UAEH</td><td><span class="tag ambar" style="font-size:10.5px"><i></i>Bloquea</span></td></tr>
+      <tr><td><b>Pieza A1</b></td><td>Validar la X de LabXperience contra el archivo oficial</td>
+        <td>Marca</td><td><span class="tag" style="font-size:10.5px">Ajustable</span></td></tr>
+      <tr><td><b>Post 3 · láminas 3 y 4</b></td><td>Decidir entre la ilustración técnica actual
+        o una foto del catálogo propio</td><td>Dirección de arte</td>
+        <td><span class="tag" style="font-size:10.5px">Decisión</span></td></tr>
+      <tr><td><b>Semana 2 · Versión B</b></td><td>Logo para fondo claro: en la versión a color
+        «Skill» es blanco y desaparece</td><td>Marca</td>
+        <td><span class="tag ambar" style="font-size:10.5px"><i></i>Bloquea</span></td></tr>
+    </table>
+    <div style="flex:1"></div>
+    <div style="display:flex;gap:40px;align-items:flex-end;justify-content:space-between">
+      <p class="c" style="font-size:17px;max-width:86ch">Lo único que necesita tu decisión, no
+        la de un tercero, es <b>la intensidad de la escena</b>: si el manual tiene que ganar
+        sobre las referencias, el rojo vuelve a plano con un cambio de una línea.</p>
+      <svg style="width:184px;height:50px;opacity:.6"><use href="#lg"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 · cierre ============ -->
+<section class="d" data-t="Siguiente" data-s="Semana 2 de enero">
+  <div class="foco" style="--fx:16%;--fy:84%;background:radial-gradient(76% 68% at 16% 84%,rgba(240,50,60,.34),rgba(10,2,3,0) 72%)"></div>
+  <div class="obj3" style="position:absolute;left:-150px;bottom:-230px;width:700px;z-index:2;opacity:.9">
+    <div class="bl"><img data-img="engrane" alt=""></div>
+    <img data-img="engrane" alt="">
+  </div>
+  <div class="vineta"></div><div class="grano"></div>
+  <div class="cuerpo" style="align-items:flex-end;text-align:right">
+    <div style="flex:1"></div>
+    <span class="ceja"><i>·</i> Siguiente</span>
+    <h2 class="t luz" style="margin-top:24px;font-size:64px">Semana 2:<br>del 18 al 21 de enero.</h2>
+    <div class="regla" style="margin:34px 0 28px;width:420px;
+      background:linear-gradient(270deg,var(--rojo-luz),rgba(240,50,60,.08) 72%,transparent)"></div>
+    <div style="display:flex;gap:26px;justify-content:flex-end">
+      <div style="max-width:260px"><h3 class="t" style="font-size:20px">#4 · 18 ene</h3>
+        <p class="pie" style="margin-top:9px">LabXperience, carrusel de 7 láminas. La línea de
+          tiempo ya está construida.</p></div>
+      <div style="max-width:260px"><h3 class="t" style="font-size:20px">#5 · 19 ene</h3>
+        <p class="pie" style="margin-top:9px">Showroom, Versión B. Necesita el logo para fondo
+          claro antes de empezar.</p></div>
+      <div style="max-width:260px"><h3 class="t" style="font-size:20px">#A2 · 21 ene</h3>
+        <p class="pie" style="margin-top:9px">Portada de artículo: 5 preguntas antes de invertir
+          en un laboratorio.</p></div>
+    </div>
+    <div style="flex:1"></div>
+    <svg style="width:280px;height:76px"><use href="#lg"/></svg>
+    <p class="pie" style="margin-top:22px">Tecnología que forma habilidades.</p>
+  </div>
+</section>
+</div></div>
+
+<div id="barra"></div>
+<div id="nav">
+  <button id="bPrev" aria-label="Anterior">‹</button>
+  <button id="bNext" aria-label="Siguiente">›</button>
+  <span id="cnt" title="Ver el índice">01 / 11</span>
+  <span id="tit"></span>
+  <span class="kb">← →</span><span>avanzar</span>
+  <span class="kb">G</span><span>índice</span>
+  <span class="kb">F</span><span>pantalla completa</span>
+</div>
+
+<div id="idx">
+  <h3>SkillTech · dirección de arte · enero 2027, semana 1</h3>
+  <ol id="idxL"></ol>
+</div>
+
+<div id="lupa"><img id="lupaI" alt=""><p>Toca en cualquier lado para cerrar · Esc</p></div>
+
+<script>
+/* los artes van una sola vez en este diccionario y se reparten al cargar */
+var ART = {{ARTES}};
+
+(function(){
+  document.querySelectorAll('[data-img]').forEach(function(e){
+    var u = ART[e.dataset.img];
+    if(!u) return;
+    if(e.tagName === 'IMG') e.src = u; else e.style.backgroundImage = 'url(' + u + ')';
+  });
+
+  var ds = [].slice.call(document.querySelectorAll('.d'));
+  var i = 0, n = ds.length;
+  var pista = document.getElementById('pista');
+  var cnt = document.getElementById('cnt'), tit = document.getElementById('tit');
+  var barra = document.getElementById('barra'), nav = document.getElementById('nav');
+  var idx = document.getElementById('idx'), lupa = document.getElementById('lupa');
+  var lupaI = document.getElementById('lupaI');
+
+  /* ---- la diapositiva mide 1600×900 y se escala para caber ---- */
+  function medir(){
+    var W = innerWidth, H = innerHeight;
+    var k = Math.min(W/1600, H/900);
+    pista.style.transform = 'scale(' + k + ')';
+  }
+  addEventListener('resize', medir); medir();
+
+  /* ---- índice ---- */
+  ds.forEach(function(d, j){
+    var li = document.createElement('li');
+    li.innerHTML = '<span>' + d.dataset.t + '</span><em>' + (d.dataset.s||'') + '</em>';
+    li.onclick = function(){ ir(j); cerrarIdx(); };
+    document.getElementById('idxL').appendChild(li);
+  });
+  function cerrarIdx(){ idx.classList.remove('on'); }
+  cnt.onclick = function(){ idx.classList.toggle('on'); };
+
+  /* ---- navegación ---- */
+  function ir(j){
+    if(j < 0) j = 0; if(j > n-1) j = n-1;
+    ds[i].classList.remove('on'); ds[i].classList.add('prev');
+    i = j;
+    ds[i].classList.remove('prev'); ds[i].classList.add('on');
+    cnt.textContent = ('0'+(i+1)).slice(-2) + ' / ' + ('0'+n).slice(-2);
+    tit.textContent = ds[i].dataset.t + (ds[i].dataset.s ? ' · ' + ds[i].dataset.s : '');
+    barra.style.width = ((i+1)/n*100) + 'vw';
+    nav.classList.add('vis'); clearTimeout(ir._t);
+    ir._t = setTimeout(function(){ nav.classList.remove('vis'); }, 1700);
+    carrusel.visible(ds[i].contains(document.getElementById('doc')));
+    try{ history.replaceState(null,'','#'+(i+1)); }catch(e){}
+  }
+  document.getElementById('bPrev').onclick = function(){ ir(i-1); };
+  document.getElementById('bNext').onclick = function(){ ir(i+1); };
+
+  addEventListener('keydown', function(e){
+    if(lupa.classList.contains('on')){
+      if(e.key === 'Escape'){ lupa.classList.remove('on'); }
+      return;
+    }
+    if(idx.classList.contains('on') && (e.key === 'Escape' || e.key.toLowerCase() === 'g')){
+      cerrarIdx(); return;
+    }
+    var k = e.key;
+    if(k === 'ArrowRight' || k === 'ArrowDown' || k === ' ' || k === 'PageDown'){ e.preventDefault(); ir(i+1); }
+    else if(k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp'){ e.preventDefault(); ir(i-1); }
+    else if(k === 'Home'){ ir(0); } else if(k === 'End'){ ir(n-1); }
+    else if(k.toLowerCase() === 'g'){ idx.classList.toggle('on'); }
+    else if(k.toLowerCase() === 'f'){
+      if(document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen();
+    }
+    else if(k === ',') carrusel.paso(-1);
+    else if(k === '.') carrusel.paso(1);
+  });
+
+  /* rueda y arrastre */
+  var acc = 0, bloq = false;
+  addEventListener('wheel', function(e){
+    if(idx.classList.contains('on') || lupa.classList.contains('on')) return;
+    acc += e.deltaY;
+    if(!bloq && Math.abs(acc) > 110){
+      ir(i + (acc > 0 ? 1 : -1)); acc = 0; bloq = true;
+      setTimeout(function(){ bloq = false; }, 480);
+    }
+  }, {passive:true});
+
+  var x0 = null;
+  addEventListener('pointerdown', function(e){ x0 = e.clientX; });
+  addEventListener('pointerup', function(e){
+    if(x0 === null) return;
+    var dx = e.clientX - x0; x0 = null;
+    if(Math.abs(dx) > 90 && !e.target.closest('#doc') && !e.target.closest('.tira')){
+      ir(i + (dx < 0 ? 1 : -1));
+    }
+  });
+
+  /* ---- lupa ---- */
+  function abrirLupa(src){ lupaI.src = src; lupa.classList.add('on'); }
+  lupa.onclick = function(){ lupa.classList.remove('on'); };
+  document.querySelectorAll('.zoom').forEach(function(im){
+    im.onclick = function(e){ e.stopPropagation(); abrirLupa(im.src); };
+  });
+  document.querySelectorAll('.hoja figure').forEach(function(f){
+    f.onclick = function(){ abrirLupa(ART[f.querySelector('img').dataset.img]); };
+  });
+
+  /* ---- carrusel del teléfono ---- */
+  var carrusel = (function(){
+    var doc = document.getElementById('doc');
+    var ims = [].slice.call(doc.querySelectorAll('.doc-v img'));
+    var dots = [].slice.call(doc.querySelectorAll('.doc-d b'));
+    var figs = [].slice.call(document.querySelectorAll('#tira figure'));
+    var pg = document.getElementById('pg');
+    var bl = doc.querySelector('.doc-n.l'), br = doc.querySelector('.doc-n.r');
+    var c = 0, t = null, auto = true;
+
+    function pinta(){
+      ims.forEach(function(im, j){ im.classList.toggle('on', j === c); });
+      dots.forEach(function(d, j){ d.classList.toggle('on', j === c); });
+      figs.forEach(function(f, j){ f.classList.toggle('on', j === c); });
+      pg.textContent = c + 1;
+      bl.disabled = c === 0; br.disabled = c === ims.length - 1;
+    }
+    function ver(j, manual){
+      c = (j + ims.length) % ims.length;
+      if(manual){ auto = false; clearInterval(t); t = null; }
+      pinta();
+    }
+    doc.querySelectorAll('.doc-n').forEach(function(b){
+      b.onclick = function(e){ e.stopPropagation(); ver(c + (+b.dataset.paso), true); };
+    });
+    dots.forEach(function(d, j){ d.onclick = function(e){ e.stopPropagation(); ver(j, true); }; });
+    figs.forEach(function(f, j){ f.onclick = function(){ ver(j, true); }; });
+
+    /* arrastre dentro del visor */
+    var sx = null;
+    doc.addEventListener('pointerdown', function(e){ sx = e.clientX; });
+    doc.addEventListener('pointerup', function(e){
+      if(sx === null) return; var dx = e.clientX - sx; sx = null;
+      if(Math.abs(dx) > 34) ver(c + (dx < 0 ? 1 : -1), true);
+    });
+
+    pinta();
+    return {
+      paso: function(p){ ver(c + p, true); },
+      visible: function(v){
+        clearInterval(t); t = null;
+        if(v && auto){ t = setInterval(function(){ c = (c + 1) % ims.length; pinta(); }, 3000); }
+      }
+    };
+  })();
+
+  /* ---- arranque ---- */
+  ds.forEach(function(d){ d.classList.remove('on'); });
+  var h = parseInt((location.hash||'').replace('#',''), 10);
+  i = 0; ds[0].classList.add('on');
+  ir(h > 0 && h <= n ? h-1 : 0);
+})();
+</script>
+</body>
+</html>
