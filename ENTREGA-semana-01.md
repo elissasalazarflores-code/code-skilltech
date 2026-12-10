@@ -19,6 +19,7 @@ El símbolo, el wordmark y el ® no se tocaron en forma ni color.
 | `marca/logo/skilltech-sin-slogan-blanco.svg` + PNG 1200 / 2400 px | Versión blanca, sobre rojo o negro |
 | `marca/logo/skilltech-sin-slogan-color.svg` + PNG 1200 / 2400 px | Versión a color, solo sobre fondo oscuro |
 | `marca/logo/_original-con-slogan-*.svg` | Los originales recibidos, como referencia |
+| `marca/logo/_comparacion-sin-slogan.png` | Comparación visual: versión nueva contra el original |
 
 > **Sigue pendiente la versión para fondo claro** que pide la guía para la Versión B.
 > La versión a color tiene las letras «Skill» en blanco, así que sobre blanco desaparecen.
