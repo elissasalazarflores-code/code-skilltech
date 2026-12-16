@@ -2,8 +2,9 @@
 
 Vistazo para la sesión del 17 de diciembre de 2026. **No es la versión final.**
 
-Categoría de ejemplo: **Electrotecnología, automatización y control** (primera de la ola 1
-del mapa de sitio). Línea gráfica A, «Precisión técnica».
+Landing de la **campaña de equipo en stock** (antes de la web nueva). Línea gráfica A,
+«Precisión técnica». Portada → catálogo de stock por área → LabXperience → respaldo →
+formulario y datos de contacto.
 
 - `index.html`: la landing, en un solo archivo (HTML, CSS y JS).
 - `recursos/`: logo sin slogan, objetos 3D (engrane y X), grano y tipografías.
@@ -16,7 +17,9 @@ Tag Manager al enviar el formulario. En esta propuesta el formulario no envía n
 
 | Pendiente | Quién |
 |---|---|
-| Líneas de equipo y marcas reales de la categoría (hoy son de ejemplo) | Comercial |
+| Precios: si se publican o solo se cotizan; 27 de 92 productos sin precio de stock | SkillTech |
+| Qué significa «seminuevo» (exhibición, demo, garantía) | SkillTech |
+| Marcas reales para el bloque de marcas | Comercial |
 | Número de WhatsApp para la campaña | SkillTech |
 | Caso UAEH con testimonio y logos autorizados, o quitar la tarjeta | SkillTech |
 | Claim final («forma» o «transforma») | Sesión del 17 de diciembre |
