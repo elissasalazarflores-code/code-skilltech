@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillTech · Para arrancar la campaña de stock</title>
+<meta name="claude:search" content="Documento de trabajo para una reunión con un cliente: qué se necesita para lanzar una campaña de Google Ads de equipo de laboratorio en stock. Explica por qué se usa una landing aparte, qué incluye y lista accesos, datos y decisiones pendientes con casillas para marcarlos como resueltos. Portada oscura con rojo de marca y fondo claro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F4F2,#111);--card:light-dark(#fff,#1B1B1B);--ink:light-dark(#1A1A1A,#EDE9E4);--soft:light-dark(#5A5652,#B0ABA4);--line:light-dark(#E2DDD8,#333);--tint:light-dark(#FBEBEB,#2A1517);--red:#CB151D;--redt:light-dark(#B3121A,#FF6B71)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.2vw,38px);font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+.band{padding:clamp(32px,4.5vw,60px) max(5vw,16px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1140px;margin:0 auto}
+.lead{color:var(--soft);font-size:17px;max-width:70ch;margin:0 0 22px}
+.scroll{overflow-x:auto}html{scroll-padding-top:64px;scroll-behavior:smooth}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{background:#0A0A0A;color:#F2EFEA;padding:clamp(34px,5vw,64px) max(5vw,16px) clamp(30px,4vw,52px);position:relative;overflow:hidden;isolation:isolate}
+.cover::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 90% at 92% 10%,rgba(203,21,29,.55),transparent 65%)}
+.cover .meta{color:#9E9993;font-size:14.5px;margin:0 0 16px}
+.cover h1{font-size:clamp(32px,4.8vw,56px);font-weight:900;letter-spacing:-.025em;max-width:20ch}
+.cover h1 b{color:#FF3A43}
+.cover .sub{color:#D6D1CA;font-size:18px;max-width:64ch;margin:16px 0 0}
+.cover .sub strong{color:#fff}
+.cuenta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.cuenta a{border:1px solid #3a3a3a;padding:10px 16px;color:#E6E1DB;text-decoration:none;font-size:15px}
+.cuenta a:hover{border-color:#FF3A43}
+.cuenta b{font-family:Montserrat;font-weight:900;font-size:22px;color:#fff;margin-right:8px;vertical-align:-2px}
+</style>
+<header class="cover"><div class="wrap">
+  <p class="meta">SkillTech · Campaña de equipo en stock en Google Ads · sesión del 17 de diciembre de 2026 · Elissa Salazar</p>
+  <h1>Para arrancar la campaña de stock, nos faltan <b>14 puntos</b></h1>
+  <p class="sub">La landing ya está lista como propuesta. Para publicarla y saber <strong>qué anuncio y qué equipo generó cada solicitud</strong>, necesitamos resolver con ustedes estos accesos, datos y decisiones.</p>
+  <div class="cuenta"><a href="#accesos"><b>5</b>accesos</a><a href="#datos"><b>5</b>datos</a><a href="#decisiones"><b>4</b>decisiones</a></div>
+</div></header>
+
+<style>
+.flujo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:6px 0 26px}
+.pa{background:var(--card);border:1px solid var(--line);padding:16px 18px;position:relative}
+.pa+.pa{border-left:0}
+.pa b{display:block;font-family:Montserrat;font-weight:800;font-size:16.5px;margin-bottom:4px}
+.pa span{font-size:14.5px;color:var(--soft)}
+.pa.fin{background:#0A0A0A;border-color:#0A0A0A;color:#EDE9E4}.pa.fin b{color:#fff}.pa.fin span{color:#C9C4BD}
+.pa:not(:last-child)::after{content:"";position:absolute;right:-8px;top:50%;width:14px;height:14px;background:var(--red);transform:translateY(-50%) rotate(45deg);z-index:1}
+@media(max-width:820px){.flujo{grid-template-columns:1fr}.pa+.pa{border-left:1px solid var(--line);border-top:0}.pa:not(:last-child)::after{right:auto;left:22px;top:auto;bottom:-8px;transform:rotate(45deg)}}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.caja{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);padding:20px 22px}
+.caja h3{font-size:19px;font-weight:800;margin-bottom:10px}
+.caja ul{margin:0;padding-left:20px}.caja li{margin:6px 0}
+.caja.hallazgo{border-top-color:#0A0A0A;background:var(--tint)}
+@media(max-width:820px){.dos{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Una landing aparte mide cada solicitud sin tocar el sitio actual</h2>
+  <p class="lead">La web actual se reemplaza a finales de enero, así que la campaña llega a una página propia en un subdominio (por ejemplo, campanas.skilltech.mx), creada desde el cPanel de HostGator.</p>
+  <div class="flujo">
+    <div class="pa"><b>Anuncio</b><span>Google Ads: equipo de laboratorio en stock</span></div>
+    <div class="pa"><b>Landing</b><span>Catálogo por área; «Cotizar este equipo»</span></div>
+    <div class="pa"><b>Formulario</b><span>Campos de Odoo + equipo, anuncio y origen</span></div>
+    <div class="pa fin"><b>Odoo</b><span>Prospecto con su equipo y el anuncio que lo trajo</span></div>
+  </div>
+  <div class="dos">
+    <div class="caja hallazgo"><h3>Lo que encontramos en la web actual</h3><ul>
+      <li>El formulario de <b>skilltech.mx/contacto</b> es de Mailchimp y se carga desde fuera del sitio: no se puede saber cuándo alguien lo envía ni de qué anuncio vino.</li>
+      <li>En nuestra revisión el formulario no se mostró (aviso «Browser not compatible»). Vale la pena verificarlo en otros dispositivos.</li>
+      <li>Los teléfonos están como texto: desde el celular no se pueden tocar para llamar.</li>
+    </ul></div>
+    <div class="caja"><h3>Lo que ya trae la landing</h3><ul>
+      <li>Catálogo de las <b>51 soluciones</b> en stock, por área y en el orden de prioridad de la lista de JPLS, sin precios.</li>
+      <li><b>Entrega inmediata</b> e <b>instalación, capacitación y postventa</b> incluidas, como cualquier proyecto LabXperience.</li>
+      <li>Formulario con los campos de Odoo, más el equipo de interés, el anuncio y el origen.</li>
+      <li>Llamada directa y WhatsApp, medidos como conversiones aparte.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<style>
+.prog{display:flex;align-items:center;gap:14px;margin:0 0 20px;flex-wrap:wrap}
+.barra{flex:1 1 260px;height:10px;background:var(--line);position:relative}
+.barra i{position:absolute;inset:0 auto 0 0;background:var(--red);width:0;transition:width .25s}
+.prog b{font-family:Montserrat;font-weight:800}
+.prog button{font:600 14px 'IBM Plex Sans',sans-serif;min-height:40px;padding:8px 14px;background:none;color:var(--soft);border:1px solid var(--line);cursor:pointer}
+.grupo{margin-top:30px}
+.grupo h3{font-size:22px;font-weight:800;margin-bottom:4px}
+.grupo>p{margin:0 0 12px;color:var(--soft)}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,.9fr) 170px;gap:0 16px;align-items:start;background:var(--card);border:1px solid var(--line);padding:16px 18px}
+.item+.item{border-top:0}
+.item input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--red);cursor:pointer}
+.item .n{font-family:Montserrat;font-weight:800;color:var(--redt);margin-right:6px}
+.item .q{font-weight:600}
+.item .para{font-size:15px;color:var(--soft)}
+.item .quien{font-size:14px;font-weight:600}
+.item .quien span{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.item.hecho{background:light-dark(#F1EFEC,#161616)}
+.item.hecho .q{text-decoration:line-through;text-decoration-color:var(--red);color:var(--soft)}
+@media(max-width:860px){.item{grid-template-columns:40px minmax(0,1fr)}.item .para,.item .quien{grid-column:2;margin-top:6px}}
+.opc{margin-top:22px;background:var(--tint);padding:16px 18px;font-size:15.5px}
+</style>
+<section class="band" id="solicitudes"><div class="wrap">
+  <h2>Lo que necesitamos de su lado</h2>
+  <p class="lead">Pueden marcar cada punto conforme se resuelve en la sesión. En «quién» va una propuesta de responsable; se ajusta con ustedes.</p>
+  <div class="prog" aria-live="polite"><div class="barra"><i id="pb"></i></div><span><b id="pn">0</b> de 14 resueltos</span><button type="button" id="limpiar">Desmarcar todo</button></div>
+  <div id="lista"></div>
+  <div class="opc"><b>Opcional:</b> si también quieren medir las visitas al sitio actual, basta con que quien lo administra pegue un código de Tag Manager que les enviamos. Son unos minutos y no requiere dar acceso.</div>
+</div></section>
+
+<style>
+.pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:p}
+.pasos li{background:var(--card);border:1px solid var(--line);padding:18px;font-size:15.5px}
+.pasos li::before{counter-increment:p;content:counter(p);display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font:800 15px Montserrat;margin-bottom:10px}
+.pasos b{display:block;font-family:Montserrat;font-weight:800;margin-bottom:4px}
+@media(max-width:900px){.pasos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pasos{grid-template-columns:1fr}}
+footer{padding:26px max(5vw,16px);font-size:14px;color:var(--soft)}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Con eso resuelto, así seguimos</h2>
+  <p class="lead">La fecha de lanzamiento depende de cuándo se cierren los accesos y los datos.</p>
+  <ol class="pasos">
+    <li><b>Subdominio y landing</b>Creamos el subdominio, subimos la landing y activamos el candado de seguridad (https).</li>
+    <li><b>Medición</b>Instalamos Tag Manager y configuramos las conversiones: solicitud, llamada y WhatsApp.</li>
+    <li><b>Prueba completa</b>Enviamos solicitudes de prueba y confirmamos que llegan a Odoo con el equipo y el origen.</li>
+    <li><b>Campaña</b>Lanzamos los anuncios con el brief aprobado y reportamos costo por solicitud.</li>
+  </ol>
+</div></section>
+<footer>SkillTech · Campaña de stock · propuesta de Elissa Salazar · diciembre de 2026. Los conteos de productos salen de la lista «Campaña de promoción 2026 · Stock JPLS».</footer>
+
+<script>
+{
+const G=[
+ {id:'accesos',t:'Accesos',p:'Para montar la landing y la campaña.',it:[
+  ['Visto bueno para crear el subdominio y acceso al cPanel de skilltech.mx (se entra por WHM).','Montar la landing sin tocar el sitio actual.','Dirección','con Sistemas'],
+  ['Confirmar que el dominio (DNS) se administra en HostGator.','Si es así, el subdominio funciona solo; si no, alguien debe dar de alta un registro.','Sistemas',''],
+  ['Cuenta de Google Ads a nombre de SkillTech, con acceso de administradora para Elissa y el medio de pago de Finanzas.','La inversión se carga a SkillTech; la operación y la medición, a Elissa.','Finanzas','con Dirección'],
+  ['Acceso a Google Analytics o Tag Manager, si ya existen.','Conservar los datos que haya y no duplicar cuentas.','Sistemas',''],
+  ['Una cuenta de correo de SkillTech para los avisos del formulario (por ejemplo, notificaciones@skilltech.mx).','Que las solicitudes no lleguen a spam.','Sistemas','']]},
+ {id:'datos',t:'Datos',p:'Para que cada solicitud llegue y se atienda.',it:[
+  ['Cómo recibe Odoo las solicitudes de la landing: un alias de correo del CRM o un formulario conectado.','Que cada solicitud entre a Odoo con su equipo y su origen.','Equipo de Odoo',''],
+  ['Quién recibe y da seguimiento a las solicitudes de la campaña.','Responder rápido: el equipo en stock se vende por quién llega primero.','Comercial',''],
+  ['Número de WhatsApp y de llamadas para la campaña.','Hoy la landing tiene el botón de WhatsApp sin número.','Comercial',''],
+  ['¿Mailchimp sigue siendo su base de prospectos?','Si sí, conectamos la landing a la misma lista para no cambiar su proceso.','Comercial','con Marketing'],
+  ['Liga del aviso de privacidad vigente.','El formulario pide autorización para usar los datos.','Dirección','']]},
+ {id:'decisiones',t:'Decisiones',p:'Lo que cambia lo que ve el visitante.',it:[
+  ['¿Se publican precios en la landing o solo se cotizan?','Hoy la landing no muestra precios.','Dirección','con Comercial'],
+  ['Qué significa «seminuevo»: ¿equipo de exhibición o de demostración? ¿con qué garantía?','Es lo primero que va a preguntar compras.','Comercial',''],
+  ['Precio de stock para los 27 de 92 productos que aún no lo tienen en Odoo.','Sin precio no se puede cotizar rápido; afecta a 17 de las 51 soluciones.','Comercial','con JPLS'],
+  ['Confirmar el orden de prioridad y que los códigos FH_I, FH_J y FH_K son FM_I, FM_J y FM_K (estaciones y mesas ELABO).','La landing ordena el catálogo así.','JPLS','']]}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let n=0;
+document.getElementById('lista').innerHTML=G.map(g=>'<div class="grupo" id="'+g.id+'"><h3>'+g.t+'</h3><p>'+g.p+'</p>'+g.it.map(x=>{n++;return '<div class="item" id="i'+n+'"><input type="checkbox" id="c'+n+'" data-k="'+n+'" aria-label="Resuelto: punto '+n+'"><label for="c'+n+'"><span class="n">'+n+'</span><span class="q">'+esc(x[0])+'</span></label><div class="para">'+esc(x[1])+'</div><div class="quien">'+esc(x[2])+(x[3]?'<span>'+esc(x[3])+'</span>':'')+'</div></div>'}).join('')+'</div>').join('');
+const K='st_arranque_stock';
+let est={};try{est=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const cajas=[...document.querySelectorAll('.item input')];
+function pinta(){let h=0;cajas.forEach(c=>{const on=!!est[c.dataset.k];c.checked=on;c.closest('.item').classList.toggle('hecho',on);if(on)h++});document.getElementById('pn').textContent=h;document.getElementById('pb').style.width=(h/cajas.length*100)+'%'}
+function guarda(){try{localStorage.setItem(K,JSON.stringify(est))}catch(e){}}
+document.getElementById('lista').addEventListener('change',e=>{const c=e.target;if(!c.dataset.k)return;if(c.checked)est[c.dataset.k]=1;else delete est[c.dataset.k];guarda();pinta()});
+document.getElementById('limpiar').addEventListener('click',()=>{est={};guarda();pinta()});
+pinta();
+}
+</script>
+</body>
+</html>
