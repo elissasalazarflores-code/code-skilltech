@@ -25,6 +25,14 @@ Tag Manager al enviar el formulario. En esta propuesta el formulario no envía n
 | Contenedor de Google Tag Manager y conversiones en Google Ads | Elissa |
 | Quitar la barra de propuesta, las notas y el `noindex` | Elissa |
 
+## Equipo en stock
+
+La sección «Equipo disponible en stock» sale del archivo «Campaña de promoción 2026 · Stock
+JPLS»: 51 soluciones, en el orden de prioridad del archivo, agrupadas por área. Solo se
+publican nombre, marca, estado y piezas: **ni precios ni comentarios internos**, porque este
+repositorio es público. Los códigos FH_I, FH_J y FH_K del archivo se tomaron como FM_I, FM_J
+y FM_K (estaciones y mesas ELABO), que en la hoja de nombres aparecen sin productos.
+
 ## Para subirla
 
 Se sube tal cual la carpeta `propuesta-ads/` a la carpeta del subdominio en cPanel
